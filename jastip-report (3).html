@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JastipPro — Anti Boncos System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F6F2;--surface:#FFFFFF;--surface2:#F2F1ED;--surface3:#ECEAE4;
+  --border:#E0DED8;--border2:#C8C6BF;
+  --text:#1A1917;--text2:#6B6A66;--text3:#9B9A96;
+  --accent:#1A1917;
+  --green:#2D6A4F;--green-bg:#D8F3DC;--green-border:#A8D5B5;
+  --red:#9B2335;--red-bg:#FDDDE0;--red-border:#F7C1C8;
+  --amber:#7A4100;--amber-bg:#FDEDC8;--amber-border:#F5D896;
+  --blue:#1A3A5C;--blue-bg:#D0E8F7;--blue-border:#A0CCE8;
+  --purple:#4A1D7A;--purple-bg:#EDE0F8;--purple-border:#C9A8E8;
+  --r:10px;--rsm:6px;
+  --mono:'DM Mono',monospace;--sans:'Inter',sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+.shell{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:230px;background:var(--surface);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{padding:18px 18px 14px;border-bottom:1px solid var(--border)}
+.logo-mark{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-name{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.logo-sub{font-size:10px;color:var(--text3);font-family:var(--mono);letter-spacing:.04em}
+.nav{padding:10px 8px;flex:1}
+.nav-section{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;padding:0 8px;margin:14px 0 5px}
+.nav-section:first-child{margin-top:0}
+.nav-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--rsm);cursor:pointer;font-size:13px;color:var(--text2);border:none;background:none;width:100%;text-align:left;font-family:var(--sans);transition:background .1s,color .1s;position:relative}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--accent);color:#fff}
+.nav-btn svg{flex-shrink:0;opacity:.7}
+.nav-btn.active svg{opacity:1}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:auto;flex-shrink:0}
+.nav-count{margin-left:auto;font-size:10px;font-weight:700;background:var(--red-bg);color:var(--red);padding:1px 6px;border-radius:20px;font-family:var(--mono)}
+.nav-btn.active .nav-count{background:rgba(255,255,255,.2);color:#fff}
+.sb-footer{padding:12px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--text3)}
+.kurs-item{display:flex;justify-content:space-between;font-family:var(--mono);padding:2px 0}
+.sb-ops{margin-top:10px;padding-top:8px;border-top:1px solid var(--border)}
+.ops-total-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.ops-total-val{font-size:15px;font-weight:700;font-family:var(--mono);color:var(--red)}
+
+/* MAIN */
+.main{flex:1;min-width:0}
+.page{display:none;padding:28px 32px;max-width:1140px}
+.page.active{display:block}
+.ph{margin-bottom:22px}
+.ph-title{font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:3px}
+.ph-sub{font-size:13px;color:var(--text2)}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+.card:last-child{margin-bottom:0}
+.card-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-title span{font-size:15px}
+
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:14px}
+.m{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.m-label{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.m-val{font-size:19px;font-weight:700;letter-spacing:-.5px;font-family:var(--mono)}
+.m-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.blue{color:var(--blue)}.purple{color:var(--purple)}
+
+/* FORMS */
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:14px}
+.f{display:flex;flex-direction:column;gap:4px}
+.fl{font-size:12px;font-weight:500;color:var(--text2)}
+.fl-hint{font-size:11px;color:var(--text3);margin-top:2px}
+input,select{background:var(--surface);border:1px solid var(--border2);border-radius:var(--rsm);padding:8px 10px;font-size:13px;color:var(--text);font-family:var(--sans);transition:border-color .12s,box-shadow .12s;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,25,23,.08)}
+input[readonly]{background:var(--surface2);color:var(--text2);cursor:default}
+input.green-val{background:#f0faf3;border-color:var(--green-border);color:var(--green);font-weight:600}
+input.red-val{background:var(--red-bg);border-color:var(--red-border);color:var(--red);font-weight:600}
+
+/* CALC BOX */
+.cbox{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rsm);padding:14px 16px}
+.crow{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0}
+.crow .cl{color:var(--text2)}
+.crow .cv{font-family:var(--mono);font-size:13px}
+.ctotal{border-top:1px solid var(--border2);margin-top:8px;padding-top:8px}
+.ctotal .cl{font-weight:700;color:var(--text)}
+.ctotal .cv{font-weight:700;font-size:15px}
+
+/* BUTTONS */
+.br{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 18px;border-radius:var(--rsm);font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:var(--sans);display:flex;align-items:center;gap:6px;transition:opacity .12s,transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{opacity:.88}
+.btn-s{background:var(--surface);border:1px solid var(--border2);color:var(--text)}.btn-s:hover{background:var(--surface2)}
+.btn-d{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}.btn-d:hover{opacity:.85}
+.btn-ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.btn-sm{padding:5px 10px;font-size:12px}
+
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px}
+th{padding:10px 13px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);background:var(--surface2);white-space:nowrap}
+td{padding:10px 13px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+.mono{font-family:var(--mono)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-lunas{background:var(--green-bg);color:var(--green)}
+.b-hutang{background:var(--red-bg);color:var(--red)}
+.b-dp{background:var(--amber-bg);color:var(--amber)}
+.b-th{background:var(--blue-bg);color:var(--blue)}
+.b-cn{background:var(--red-bg);color:var(--red)}
+.b-jp{background:var(--amber-bg);color:var(--amber)}
+.b-cuan{background:var(--green-bg);color:var(--green);font-size:13px;padding:5px 12px}
+.b-boncos{background:var(--red-bg);color:var(--red);font-size:13px;padding:5px 12px}
+.b-tipis{background:var(--amber-bg);color:var(--amber);font-size:13px;padding:5px 12px}
+
+/* FILTER */
+.fb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end}
+.fb .f{min-width:130px;flex:1}
+
+/* ALERTS */
+.alert{padding:12px 14px;border-radius:var(--rsm);font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.ai{flex-shrink:0;font-size:16px;margin-top:1px}
+.al-ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.al-warn{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.al-bad{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.al-info{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.al-purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+
+/* PROGRESS */
+.pb{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.pf{height:100%;border-radius:4px;transition:width .4s ease}
+.pf-green{background:var(--green)}
+.pf-amber{background:#D4860A}
+.pf-red{background:var(--red)}
+.pf-dark{background:var(--accent)}
+
+/* DIVIDER */
+.div{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+/* TWO COL */
+.tc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px 20px;color:var(--text3)}
+.empty-ico{font-size:38px;margin-bottom:10px}
+.empty-title{font-size:15px;font-weight:600;color:var(--text2);margin-bottom:4px}
+
+/* TAG */
+.tag{font-size:11px;font-family:var(--mono);color:var(--text3);background:var(--surface2);border:1px solid var(--border);padding:1px 7px;border-radius:4px}
+
+/* OPS TABLE */
+.ops-row-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:8px;background:var(--surface)}
+.ops-row-item:hover{background:var(--surface2)}
+.ops-cat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ops-name{flex:1;font-size:13px;font-weight:500}
+.ops-cat{font-size:11px;color:var(--text3)}
+.ops-amount{font-family:var(--mono);font-weight:700;font-size:14px}
+.ops-actions{display:flex;gap:6px}
+
+/* ANALISIS VISUAALS */
+.verdict-box{border-radius:var(--r);padding:20px 24px;margin-bottom:14px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-md)}
+.verdict-icon{font-size:40px;flex-shrink:0}
+.verdict-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.verdict-sub{font-size:13px;opacity:.85;line-height:1.5}
+.verdict-cuan{background:linear-gradient(135deg,#c7f0d8,#a8d8b8);color:var(--green);border:1px solid var(--green-border)}
+.verdict-boncos{background:linear-gradient(135deg,#fdd,#f8c0c5);color:var(--red);border:1px solid var(--red-border)}
+.verdict-tipis{background:linear-gradient(135deg,#fef3d0,#f5dfa0);color:var(--amber);border:1px solid var(--amber-border)}
+
+.fee-rec-box{background:var(--surface);border:2px solid var(--accent);border-radius:var(--r);padding:16px 20px;margin-bottom:14px}
+.fee-rec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:8px}
+.fee-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.fee-tier{border-radius:var(--rsm);padding:12px 14px;text-align:center}
+.fee-tier-pct{font-size:24px;font-weight:700;font-family:var(--mono);margin-bottom:2px}
+.fee-tier-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.fee-tier-sub{font-size:11px;margin-top:4px;opacity:.8}
+.ft-min{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.ft-safe{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.ft-ideal{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+
+/* DASHBOARD */
+.dash-hero{background:linear-gradient(135deg,#1A1917 0%,#2d2b28 100%);border-radius:var(--r);padding:28px 30px;margin-bottom:14px;color:#fff;box-shadow:var(--shadow-md)}
+.dash-hero-title{font-size:13px;font-weight:600;opacity:.5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.dash-hero-val{font-size:38px;font-weight:700;font-family:var(--mono);letter-spacing:-1px;margin-bottom:4px}
+.dash-hero-sub{font-size:13px;opacity:.6}
+.dash-hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px}
+.dash-hero-item{background:rgba(255,255,255,.08);border-radius:var(--rsm);padding:12px 14px;border:1px solid rgba(255,255,255,.1)}
+.dash-hero-item .lbl{font-size:10px;font-weight:600;opacity:.5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.dash-hero-item .val{font-size:17px;font-weight:700;font-family:var(--mono)}
+.dash-hero-item .val.pos{color:#6ee7a0}
+.dash-hero-item .val.neg{color:#fca5a5}
+.dash-hero-item .val.warn{color:#fcd34d}
+
+/* NERACA */
+.neraca-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.neraca-row:last-child{border-bottom:none}
+.neraca-row.total-row{padding-top:14px;margin-top:4px;border-top:2px solid var(--border2)}
+.neraca-label{font-size:13px;color:var(--text2)}
+.neraca-val{font-family:var(--mono);font-weight:700;font-size:14px}
+.neraca-cat{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 4px}
+
+/* BELANJA TABLE */
+.shop-currency{font-size:11px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.shop-currency.thb{background:#e8f4fd;color:#1a3a5c;border-color:#a0cce8}
+.shop-currency.cny{background:#fddde0;color:#9b2335;border-color:#f7c1c8}
+.shop-currency.jpy{background:#fdedc8;color:#7a4100;border-color:#f5d896}
+
+/* CHART BAR (pure CSS) */
+.bar-wrap{display:flex;flex-direction:column;gap:8px}
+.bar-item{display:grid;grid-template-columns:90px 1fr 100px;gap:8px;align-items:center}
+.bar-label{font-size:12px;color:var(--text2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{background:var(--surface2);border-radius:4px;height:10px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .5s ease}
+.bar-val{font-size:12px;font-family:var(--mono);font-weight:600;color:var(--text)}
+
+/* TICKER STRIP */
+.ticker-strip{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 14px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;margin-bottom:14px}
+.ticker-item{display:flex;flex-direction:column;gap:2px}
+.ticker-label{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.ticker-val{font-family:var(--mono);font-weight:700}
+
+/* MODAL */
+#modal-overlay,#modal-diskon-overlay{align-items:center;justify-content:center}
+#modal-overlay.flex-on,#modal-diskon-overlay.flex-on{display:flex!important}
+
+/* PAYMENT BADGE EXTRA */
+.b-pay-bca{background:#e8f0fe;color:#1a3a5c}
+.b-pay-sp{background:#f0fde8;color:#2d6a4f}
+.b-pay-qr{background:#fdedc8;color:#7a4100}
+
+.hidden{display:none!important}
+@media(max-width:720px){
+  .sidebar{width:100%;height:auto;position:relative}
+  .shell{flex-direction:column}
+  .logo{display:none}
+  .nav{display:flex;flex-direction:row;overflow-x:auto;padding:6px;gap:3px}
+  .nav-section,.sb-footer{display:none}
+  .nav-btn{padding:7px 11px;font-size:12px;white-space:nowrap}
+  .page{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+      <span class="logo-name">JastipPro</span>
+    </div>
+    <div class="logo-sub">Anti Boncos System v2</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Overview</div>
+    <button class="nav-btn" onclick="P('dashboard')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+    </button>
+    <div class="nav-section">Input</div>
+    <button class="nav-btn active" onclick="P('input')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Tambah Order
+    </button>
+    <div class="nav-section">Data</div>
+    <button class="nav-btn" onclick="P('list')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1.5" fill="currentColor"/><circle cx="3" cy="12" r="1.5" fill="currentColor"/><circle cx="3" cy="18" r="1.5" fill="currentColor"/></svg>Semua Order
+      <span class="nav-count" id="badge-order">0</span>
+    </button>
+    <button class="nav-btn" onclick="P('customer')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Per Customer
+      <span class="nav-count hidden" id="badge-hutang">0</span>
+    </button>
+    <div class="nav-section">Laporan</div>
+    <button class="nav-btn" onclick="P('laporan')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Laporan & Omset
+    </button>
+    <button class="nav-btn" onclick="P('analisis')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Analisis Operasional
+      <span class="nav-dot" id="dot-ops" style="display:none"></span>
+    </button>
+    <div class="nav-section">Sistem</div>
+    <button class="nav-btn" onclick="P('setting')">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Pengaturan
+    </button>
+  </nav>
+  <div class="sb-footer">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Kurs Aktif</div>
+    <div class="kurs-item"><span>🇹🇭 THB</span><span id="ks-th">Rp560</span></div>
+    <div class="kurs-item"><span>🇨🇳 CNY</span><span id="ks-cn">Rp2.600</span></div>
+    <div class="kurs-item"><span>🇯🇵 JPY</span><span id="ks-jp">Rp125</span></div>
+    <div class="sb-ops">
+      <div class="ops-total-label">Total Ops Cost</div>
+      <div class="ops-total-val" id="sb-ops-total">Rp0</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+<!-- PAGE: DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <div class="ph">
+    <div class="ph-title">Dashboard</div>
+    <div class="ph-sub">Neraca keuangan lengkap — total belanja, cuan harian, dan laporan customer real-time</div>
+  </div>
+
+  <!-- TICKER STRIP -->
+  <div class="ticker-strip">
+    <div class="ticker-item"><div class="ticker-label">🇹🇭 THB</div><div class="ticker-val" id="db-kurs-th">Rp560</div></div>
+    <div class="ticker-item"><div class="ticker-label">🇨🇳 CNY</div><div class="ticker-val" id="db-kurs-cn">Rp2.600</div></div>
+    <div class="ticker-item"><div class="ticker-label">🇯🇵 JPY</div><div class="ticker-val" id="db-kurs-jp">Rp125</div></div>
+    <div class="ticker-item"><div class="ticker-label">Total Order</div><div class="ticker-val" id="db-t-order">0</div></div>
+    <div class="ticker-item"><div class="ticker-label">Ops Cost</div><div class="ticker-val red" id="db-t-ops">Rp0</div></div>
+    <div class="ticker-item"><div class="ticker-label">Update</div><div class="ticker-val" id="db-time">—</div></div>
+  </div>
+
+  <!-- HERO: NERACA CUAN -->
+  <div class="dash-hero">
+    <div class="dash-hero-title">💰 Total Profit Bersih Batch Ini</div>
+    <div class="dash-hero-val" id="db-profit-bersih">Rp0</div>
+    <div class="dash-hero-sub" id="db-profit-sub">Fee Jastip dikurangi Biaya Operasional</div>
+    <div class="dash-hero-grid">
+      <div class="dash-hero-item"><div class="lbl">Total Omset</div><div class="val" id="db-omset">Rp0</div></div>
+      <div class="dash-hero-item"><div class="lbl">Total Belanja (Modal)</div><div class="val neg" id="db-modal">Rp0</div></div>
+      <div class="dash-hero-item"><div class="lbl">Total Fee Jastip</div><div class="val pos" id="db-fee">Rp0</div></div>
+      <div class="dash-hero-item"><div class="lbl">Total Diskon Diberikan</div><div class="val warn" id="db-diskon">Rp0</div></div>
+      <div class="dash-hero-item"><div class="lbl">Biaya Cargo</div><div class="val" id="db-cargo">Rp0</div></div>
+      <div class="dash-hero-item"><div class="lbl">Biaya Operasional</div><div class="val neg" id="db-ops">Rp0</div></div>
+    </div>
+  </div>
+
+  <!-- NERACA + CUAN HARIAN -->
+  <div class="tc">
+    <!-- NERACA KEUANGAN LENGKAP -->
+    <div class="card">
+      <div class="card-title"><span>📊</span> Neraca Keuangan Lengkap</div>
+      <div id="db-neraca"></div>
+    </div>
+
+    <!-- CUAN HARIAN -->
+    <div class="card">
+      <div class="card-title"><span>📅</span> Cuan Harian (7 Hari Terakhir)</div>
+      <div id="db-harian"></div>
+    </div>
+  </div>
+
+  <!-- BELANJA PER NEGARA + STATUS BAYAR -->
+  <div class="tc">
+    <div class="card">
+      <div class="card-title"><span>🌏</span> Total Belanja per Negara</div>
+      <div id="db-negara"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>💳</span> Rekap Metode Pembayaran</div>
+      <div id="db-metode"></div>
+    </div>
+  </div>
+
+  <!-- LAPORAN CUSTOMER -->
+  <div class="card">
+    <div class="card-title"><span>👥</span> Report Belanja Customer — Semua</div>
+    <div id="db-customer-report"></div>
+  </div>
+
+  <!-- TOP BARANG -->
+  <div class="tc">
+    <div class="card">
+      <div class="card-title"><span>🛍️</span> Pembelanjaan Barang (Detail Kurs)</div>
+      <div class="tw" style="border:none;box-shadow:none">
+        <table id="db-shop-table">
+          <thead><tr>
+            <th>Barang</th><th>Customer</th><th>Negara</th>
+            <th>Harga THB</th><th>Harga CNY</th><th>Harga JPY</th>
+            <th>Harga IDR</th><th>Tanggal</th>
+          </tr></thead>
+          <tbody id="db-shop-body"></tbody>
+        </table>
+        <div class="empty hidden" id="db-shop-empty"><div class="empty-ico">🛒</div><div class="empty-title">Belum ada order</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="br" style="margin-top:0">
+    <button class="btn btn-s" onclick="RDash()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+      Refresh Dashboard
+    </button>
+  </div>
+</div>
+
+<!-- PAGE: INPUT ORDER -->
+<div id="page-input" class="page active">
+  <div class="ph"><div class="ph-title">Tambah Order Baru</div><div class="ph-sub">Harga jual anti boncos dihitung real-time — fee sudah cover operasional</div></div>
+  <div class="card">
+    <div class="card-title"><span>🛍️</span> Data Pembeli & Barang</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Nama Pembeli</label><input id="in-nama" placeholder="Nama lengkap customer"></div>
+      <div class="f"><label class="fl">Nama Barang</label><input id="in-barang" placeholder="Jenis / deskripsi barang"></div>
+    </div>
+    <div class="fg">
+      <div class="f"><label class="fl">Negara Belanja</label>
+        <select id="in-negara" onchange="updN()">
+          <option value="thailand">🇹🇭 Thailand (THB)</option>
+          <option value="china">🇨🇳 China (CNY)</option>
+          <option value="jepang">🇯🇵 Jepang (JPY)</option>
+        </select>
+      </div>
+      <div class="f"><label class="fl">Harga Beli (Mata Uang Lokal)</label><input id="in-hb" type="number" placeholder="0" oninput="hitung()"></div>
+      <div class="f"><label class="fl">Kurs IDR / 1 unit</label><input id="in-kurs" type="number" value="560" readonly></div>
+    </div>
+    <hr class="div">
+    <div class="card-title"><span>📦</span> Cargo & Fee</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Jenis Cargo</label>
+        <select id="in-cargo" onchange="hitung()">
+          <option value="handcarry">✈️ Handcarry</option>
+          <option value="kirim">📦 Cargo Kirim</option>
+        </select>
+      </div>
+      <div class="f"><label class="fl">Berat (kg)</label><input id="in-berat" type="number" value="0.5" step="0.1" oninput="hitung()"></div>
+      <div class="f"><label class="fl">Fee Jastip (%)</label><input id="in-fee" type="number" value="10" step="0.5" oninput="hitung()">
+        <div class="fl-hint">Fee min. aman: <strong id="hint-fee-min">—</strong></div>
+      </div>
+      <div class="f"><label class="fl">Biaya Tambahan (IDR)</label><input id="in-tmb" type="number" value="0" oninput="hitung()"></div>
+    </div>
+    <hr class="div">
+    <div class="card-title"><span>🧮</span> Kalkulasi Anti Boncos</div>
+    <div class="tc" style="margin-bottom:0">
+      <div class="cbox">
+        <div class="crow"><span class="cl">Harga Beli (IDR)</span><span class="cv" id="c-idr">Rp0</span></div>
+        <div class="crow"><span class="cl">Biaya Cargo</span><span class="cv" id="c-cargo">Rp0</span></div>
+        <div class="crow"><span class="cl">Biaya Tambahan</span><span class="cv" id="c-tmb">Rp0</span></div>
+        <div class="crow"><span class="cl">Fee Jastip (profit kamu)</span><span class="cv green" id="c-fee">Rp0</span></div>
+        <div class="crow ctotal"><span class="cl">💰 Harga Jual ke Customer</span><span class="cv" id="c-total">Rp0</span></div>
+      </div>
+      <div class="cbox">
+        <div class="crow"><span class="cl">Modal / HPP</span><span class="cv" id="c-hpp">Rp0</span></div>
+        <div class="crow"><span class="cl">Profit fee jastip</span><span class="cv green" id="c-profit">Rp0</span></div>
+        <div class="crow"><span class="cl">Margin</span><span class="cv" id="c-margin">0%</span></div>
+        <div class="crow"><span class="cl">Rate cargo/kg</span><span class="cv" id="c-crate">Rp0/kg</span></div>
+        <div class="crow ctotal"><span class="cl">Status fee vs operasional</span><span class="cv" id="c-ops-status">—</span></div>
+      </div>
+    </div>
+    <hr class="div">
+    <div class="card-title"><span>💳</span> Pembayaran</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Tanggal Order</label><input id="in-tgl" type="date"></div>
+      <div class="f"><label class="fl">Status Pembayaran</label>
+        <select id="in-status" onchange="toggleDP()">
+          <option value="hutang">Belum Bayar</option>
+          <option value="dp">DP / Sebagian</option>
+          <option value="lunas">Lunas</option>
+        </select>
+      </div>
+      <div class="f hidden" id="dp-wrap"><label class="fl">Jumlah DP (IDR)</label><input id="in-dp" type="number" placeholder="0"></div>
+    </div>
+    <div class="br">
+      <button class="btn btn-p" onclick="tambah()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Simpan Order
+      </button>
+      <button class="btn btn-s" onclick="resetF()">Reset Form</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: LIST ORDER -->
+<div id="page-list" class="page">
+  <div class="ph"><div class="ph-title">Semua Order</div><div class="ph-sub">Kelola seluruh order jastip kamu</div></div>
+  <div class="fb">
+    <div class="f"><label class="fl">Negara</label><select id="fl-neg" onchange="RL()"><option value="">Semua</option><option value="thailand">🇹🇭 Thailand</option><option value="china">🇨🇳 China</option><option value="jepang">🇯🇵 Jepang</option></select></div>
+    <div class="f"><label class="fl">Status</label><select id="fl-sta" onchange="RL()"><option value="">Semua</option><option value="lunas">Lunas</option><option value="dp">DP</option><option value="hutang">Belum Bayar</option></select></div>
+    <div class="f"><label class="fl">Cargo</label><select id="fl-car" onchange="RL()"><option value="">Semua</option><option value="handcarry">Handcarry</option><option value="kirim">Cargo Kirim</option></select></div>
+    <div class="f"><label class="fl">Cari</label><input id="fl-q" placeholder="nama / barang…" oninput="RL()"></div>
+  </div>
+  <div class="mg" id="list-mg"></div>
+  <div class="tw"><table><thead><tr><th>#</th><th>Tgl</th><th>Pembeli</th><th>Barang</th><th>Negara</th><th>Harga THB</th><th>Harga CNY</th><th>Harga JPY</th><th>Harga IDR</th><th>Cargo</th><th>Fee</th><th>Harga Jual</th><th>Bayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="list-body"></tbody></table>
+    <div class="empty hidden" id="list-empty"><div class="empty-ico">📭</div><div class="empty-title">Belum ada order</div><div style="font-size:13px">Mulai tambah dari menu Tambah Order</div></div>
+  </div>
+</div>
+
+<!-- PAGE: CUSTOMER -->
+<div id="page-customer" class="page">
+  <div class="ph"><div class="ph-title">Per Customer</div><div class="ph-sub">Total belanja, diskon, pembayaran, metode bayar & hutang tiap customer</div></div>
+  <div class="fb">
+    <div class="f" style="max-width:260px"><label class="fl">Pilih Customer</label><select id="fl-cust" onchange="RC()"><option value="">— Semua Customer —</option></select></div>
+    <div class="f" style="max-width:200px"><label class="fl">Filter Metode Bayar</label>
+      <select id="fl-metode" onchange="RC()">
+        <option value="">Semua Metode</option>
+        <option value="BCA">🏦 Bank BCA</option>
+        <option value="Mandiri">🏦 Bank Mandiri</option>
+        <option value="BNI">🏦 Bank BNI</option>
+        <option value="ShopeePay">🛍️ ShopeePay</option>
+        <option value="QRIS">📱 QRIS</option>
+        <option value="Tunai">💵 Tunai</option>
+        <option value="Belum Bayar">❌ Belum Bayar</option>
+      </select>
+    </div>
+  </div>
+  <div id="cust-content"></div>
+
+  <!-- MODAL BAYAR -->
+  <div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;align-items:center;justify-content:center">
+    <div style="background:var(--surface);border-radius:var(--r);padding:26px 28px;width:100%;max-width:480px;box-shadow:var(--shadow-md);position:relative">
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px" id="modal-title">Catat Pembayaran</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:18px" id="modal-sub">Isi detail pembayaran customer</div>
+      <div class="fg" style="margin-bottom:12px">
+        <div class="f"><label class="fl">Jumlah Bayar (IDR)</label><input id="m-jumlah" type="number" placeholder="0" oninput="updModalSisa()"></div>
+        <div class="f"><label class="fl">Diskon (IDR)</label><input id="m-diskon" type="number" placeholder="0" value="0" oninput="updModalSisa()">
+          <div class="fl-hint">Masukkan 0 jika tidak ada diskon</div>
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:12px">
+        <div class="f"><label class="fl">Metode Pembayaran</label>
+          <select id="m-metode">
+            <option value="BCA">🏦 Bank BCA</option>
+            <option value="Mandiri">🏦 Bank Mandiri</option>
+            <option value="BNI">🏦 Bank BNI</option>
+            <option value="ShopeePay">🛍️ ShopeePay</option>
+            <option value="QRIS">📱 QRIS</option>
+            <option value="Tunai">💵 Tunai</option>
+          </select>
+        </div>
+        <div class="f"><label class="fl">Tanggal Bayar</label><input id="m-tgl-bayar" type="date"></div>
+      </div>
+      <div class="f" style="margin-bottom:14px"><label class="fl">Catatan (opsional)</label><input id="m-catatan" placeholder="mis: bayar lunas, cicilan ke-2, dll"></div>
+      <div class="cbox" style="margin-bottom:16px" id="modal-calc-box">
+        <div class="crow"><span class="cl">Total Tagihan</span><span class="cv" id="mc-tagihan">Rp0</span></div>
+        <div class="crow"><span class="cl">Sudah Dibayar Sebelumnya</span><span class="cv" id="mc-prev">Rp0</span></div>
+        <div class="crow"><span class="cl">Diskon Diberikan</span><span class="cv" style="color:var(--amber)" id="mc-diskon">Rp0</span></div>
+        <div class="crow"><span class="cl">Pembayaran Kali Ini</span><span class="cv green" id="mc-bayar">Rp0</span></div>
+        <div class="crow ctotal"><span class="cl">Sisa Hutang Setelah Bayar</span><span class="cv" id="mc-sisa">Rp0</span></div>
+      </div>
+      <div class="br" style="margin-top:0">
+        <button class="btn btn-p" onclick="konfirmasiBayar()">✅ Konfirmasi Bayar</button>
+        <button class="btn btn-s" onclick="tutupModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISKON SAJA -->
+  <div id="modal-diskon-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;align-items:center;justify-content:center">
+    <div style="background:var(--surface);border-radius:var(--r);padding:26px 28px;width:100%;max-width:420px;box-shadow:var(--shadow-md)">
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px">Beri Diskon</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:18px" id="dsc-sub">Masukkan diskon untuk order ini</div>
+      <div class="fg" style="margin-bottom:12px">
+        <div class="f"><label class="fl">Diskon (IDR)</label><input id="dsc-nominal" type="number" placeholder="0" oninput="updDiskonPreview()"></div>
+        <div class="f"><label class="fl">Diskon (%)</label><input id="dsc-pct" type="number" placeholder="0" step="0.5" oninput="updDiskonFromPct()"></div>
+      </div>
+      <div class="cbox" style="margin-bottom:16px">
+        <div class="crow"><span class="cl">Harga Jual Asli</span><span class="cv" id="dsc-asli">Rp0</span></div>
+        <div class="crow"><span class="cl">Diskon</span><span class="cv amber" id="dsc-val">Rp0</span></div>
+        <div class="crow ctotal"><span class="cl">Harga Setelah Diskon</span><span class="cv green" id="dsc-final">Rp0</span></div>
+      </div>
+      <div class="br" style="margin-top:0">
+        <button class="btn btn-p" onclick="simpanDiskon()">Simpan Diskon</button>
+        <button class="btn btn-s" onclick="G('modal-diskon-overlay').style.display='none'">Batal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: LAPORAN -->
+<div id="page-laporan" class="page">
+  <div class="ph"><div class="ph-title">Laporan & Omset</div><div class="ph-sub">Pantau performa per periode — harian, mingguan, bulanan, tahunan, atau 1 batch</div></div>
+  <div class="fb">
+    <div class="f"><label class="fl">Periode</label><select id="lp-per" onchange="RLap()"><option value="harian">Harian</option><option value="mingguan">Mingguan</option><option value="bulanan">Bulanan</option><option value="tahunan">Tahunan</option><option value="batch">Semua (1 Batch)</option></select></div>
+    <div class="f"><label class="fl">Tanggal Ref</label><input type="date" id="lp-tgl" onchange="RLap()"></div>
+    <div class="f"><label class="fl">Target Omset (IDR)</label><input type="number" id="lp-target" value="10000000" oninput="RLap()"></div>
+  </div>
+  <div id="lap-content"></div>
+</div>
+
+<!-- PAGE: ANALISIS OPERASIONAL -->
+<div id="page-analisis" class="page">
+  <div class="ph"><div class="ph-title">Analisis Biaya Operasional</div><div class="ph-sub">Cek apakah fee jastip kamu cukup menutupi semua biaya perjalanan — anti boncos!</div></div>
+  <div id="analisis-content"></div>
+</div>
+
+<!-- PAGE: SETTING -->
+<div id="page-setting" class="page">
+  <div class="ph"><div class="ph-title">Pengaturan</div><div class="ph-sub">Kurs, cargo, fee, dan biaya operasional perjalanan</div></div>
+
+  <div class="card">
+    <div class="card-title"><span>💱</span> Kurs Mata Uang (IDR per 1 unit)</div>
+    <div class="fg">
+      <div class="f"><label class="fl">🇹🇭 Thailand — IDR/THB</label><input id="s-thb" type="number" value="560"></div>
+      <div class="f"><label class="fl">🇨🇳 China — IDR/CNY</label><input id="s-cny" type="number" value="2600"></div>
+      <div class="f"><label class="fl">🇯🇵 Jepang — IDR/JPY</label><input id="s-jpy" type="number" value="125"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>✈️</span> Biaya Cargo Handcarry (IDR/kg)</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Thailand Handcarry/kg</label><input id="s-hc-th" type="number" value="50000"></div>
+      <div class="f"><label class="fl">China Handcarry/kg</label><input id="s-hc-cn" type="number" value="75000"></div>
+      <div class="f"><label class="fl">Jepang Handcarry/kg</label><input id="s-hc-jp" type="number" value="100000"></div>
+    </div>
+    <div class="card-title" style="margin-top:14px"><span>📦</span> Biaya Cargo Kirim (IDR/kg)</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Thailand Kirim/kg</label><input id="s-ck-th" type="number" value="35000"></div>
+      <div class="f"><label class="fl">China Kirim/kg</label><input id="s-ck-cn" type="number" value="55000"></div>
+      <div class="f"><label class="fl">Jepang Kirim/kg</label><input id="s-ck-jp" type="number" value="80000"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>💸</span> Fee Jastip Default per Negara (%)</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Thailand default %</label><input id="s-fee-th" type="number" value="10"></div>
+      <div class="f"><label class="fl">China default %</label><input id="s-fee-cn" type="number" value="12"></div>
+      <div class="f"><label class="fl">Jepang default %</label><input id="s-fee-jp" type="number" value="15"></div>
+    </div>
+  </div>
+
+  <!-- BIAYA OPERASIONAL CARD -->
+  <div class="card" id="ops-card">
+    <div class="card-title"><span>🧾</span> Biaya Operasional Perjalanan</div>
+    <div class="alert al-info" style="margin-bottom:14px">
+      <span class="ai">💡</span>
+      <span>Isi semua biaya perjalanan jastip kamu di sini. Sistem akan menghitung otomatis apakah total fee dari order bisa menutupi biaya ini dan menampilkan rekomendasi fee minimum agar tidak boncos.</span>
+    </div>
+
+    <!-- TIKET -->
+    <div class="card-title" style="margin-bottom:10px"><span>✈️</span> Tiket Penerbangan</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Tiket PP (Pulang-Pergi) IDR</label><input id="op-tiket-pp" type="number" value="0" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Airport Tax / Bagasi Ekstra IDR</label><input id="op-tiket-bagasi" type="number" value="0" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Transport ke/dari Bandara IDR</label><input id="op-tiket-transport" type="number" value="0" oninput="updOps()"></div>
+    </div>
+
+    <!-- HOTEL -->
+    <hr class="div">
+    <div class="card-title" style="margin-bottom:10px"><span>🏨</span> Akomodasi (Hotel / Penginapan)</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Harga Hotel per Malam (IDR)</label><input id="op-hotel-malam" type="number" value="0" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Jumlah Malam</label><input id="op-hotel-n" type="number" value="3" min="1" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Total Hotel (otomatis)</label><input id="op-hotel-total" readonly class="green-val"></div>
+    </div>
+
+    <!-- MAKAN & AKOMODASI -->
+    <hr class="div">
+    <div class="card-title" style="margin-bottom:10px"><span>🍜</span> Makan & Akomodasi Harian</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Budget Makan per Hari (IDR)</label><input id="op-makan-hari" type="number" value="0" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Jumlah Hari</label><input id="op-makan-n" type="number" value="3" min="1" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Total Makan (otomatis)</label><input id="op-makan-total" readonly class="green-val"></div>
+    </div>
+
+    <!-- TRANSPORT LOKAL -->
+    <hr class="div">
+    <div class="card-title" style="margin-bottom:10px"><span>🚗</span> Transport Lokal & Belanja</div>
+    <div class="fg">
+      <div class="f"><label class="fl">Transport Lokal (grab/taxi/dll) IDR</label><input id="op-trans" type="number" value="0" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Biaya Packing / Koli IDR</label><input id="op-packing" type="number" value="0" oninput="updOps()"></div>
+      <div class="f"><label class="fl">Biaya Wisata / Sightseeing IDR</label><input id="op-wisata" type="number" value="0" oninput="updOps()"></div>
+    </div>
+
+    <!-- BIAYA LAINNYA (DINAMIS) -->
+    <hr class="div">
+    <div class="card-title" style="margin-bottom:10px"><span>➕</span> Biaya Lainnya</div>
+    <div id="ops-extra-list"></div>
+    <button class="btn btn-s btn-sm" onclick="addOpsRow()" style="margin-top:4px">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah Biaya Lainnya
+    </button>
+
+    <!-- REKAP OPERASIONAL -->
+    <hr class="div">
+    <div class="card-title" style="margin-bottom:10px"><span>📊</span> Rekap Total Operasional</div>
+    <div class="cbox">
+      <div class="crow"><span class="cl">✈️ Tiket & Transport Bandara</span><span class="cv" id="rec-tiket">Rp0</span></div>
+      <div class="crow"><span class="cl">🏨 Hotel / Penginapan</span><span class="cv" id="rec-hotel">Rp0</span></div>
+      <div class="crow"><span class="cl">🍜 Makan & Akomodasi</span><span class="cv" id="rec-makan">Rp0</span></div>
+      <div class="crow"><span class="cl">🚗 Transport & Packing</span><span class="cv" id="rec-trans">Rp0</span></div>
+      <div class="crow"><span class="cl">➕ Biaya Lainnya</span><span class="cv" id="rec-extra">Rp0</span></div>
+      <div class="crow ctotal"><span class="cl">🔴 TOTAL BIAYA OPERASIONAL</span><span class="cv red" id="rec-total">Rp0</span></div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--text3);line-height:1.7">
+      Biaya operasional ini dijadikan dasar perhitungan fee minimum di halaman <strong>Analisis Operasional</strong>.
+      Simpan pengaturan untuk memperbarui semua kalkulasi.
+    </div>
+  </div>
+
+  <div class="br">
+    <button class="btn btn-p" onclick="simpanSetting()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Simpan Semua Pengaturan
+    </button>
+    <button class="btn btn-s" onclick="exportJSON()">Export JSON</button>
+    <button class="btn btn-s" onclick="exportCSV()">Export CSV</button>
+    <button class="btn btn-d" onclick="if(confirm('Hapus semua data order?'))clearAll()">Hapus Data</button>
+  </div>
+  <div id="s-toast" style="margin-top:10px"></div>
+</div>
+
+</main>
+</div><!-- end shell -->
+
+<script>
+// ============================================================
+// DATA & CONFIG
+// ============================================================
+let orders = [];
+let opsExtra = []; // [{id, nama, jumlah}]
+let cfg = {
+  kurs:{thailand:560,china:2600,jepang:125},
+  handcarry:{thailand:50000,china:75000,jepang:100000},
+  kirim:{thailand:35000,china:55000,jepang:80000},
+  fee:{thailand:10,china:12,jepang:15},
+  ops:{
+    tiketPP:0,tiketBagasi:0,tiketTransport:0,
+    hotelMalam:0,hotelN:3,
+    makanHari:0,makanN:3,
+    trans:0,packing:0,wisata:0
+  }
+};
+const SYM={thailand:'THB',china:'CNY',jepang:'JPY'};
+const FLAG={thailand:'🇹🇭',china:'🇨🇳',jepang:'🇯🇵'};
+
+function rp(n){return'Rp'+Math.round(n||0).toLocaleString('id-ID')}
+function G(id){return document.getElementById(id)}
+function gv(id){return(G(id)||{}).value||''}
+function gn(id){return parseFloat(gv(id))||0}
+function sh(id,v){let e=G(id);if(e)e.innerHTML=v}
+function sv(id,v){let e=G(id);if(e)e.value=v}
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  try{
+    let d=localStorage.getItem('jpData');if(d)orders=JSON.parse(d);
+    let c=localStorage.getItem('jpCfg');if(c){let cc=JSON.parse(c);cfg=deepMerge(cfg,cc);}
+    let ex=localStorage.getItem('jpExtra');if(ex)opsExtra=JSON.parse(ex);
+  }catch(e){}
+  loadSettings();
+  renderOpsExtra();
+  updOps();
+  let today=new Date().toISOString().split('T')[0];
+  sv('in-tgl',today);sv('lp-tgl',today);
+  updN();updBadges();updSbKurs();
+}
+
+function deepMerge(a,b){
+  let r=Object.assign({},a);
+  for(let k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k]))r[k]=deepMerge(a[k]||{},b[k]);else r[k]=b[k];}
+  return r;
+}
+
+function saveData(){try{localStorage.setItem('jpData',JSON.stringify(orders));}catch(e){}updBadges();}
+function saveExtra(){try{localStorage.setItem('jpExtra',JSON.stringify(opsExtra));}catch(e){}}
+
+function updBadges(){
+  G('badge-order').textContent=orders.length;
+  let h=orders.filter(o=>o.status!=='lunas').length;
+  G('badge-hutang').textContent=h;
+  G('badge-hutang').classList.toggle('hidden',h===0);
+  let totalOps=getTotalOps();
+  G('sb-ops-total').textContent=rp(totalOps);
+  G('dot-ops').style.display=totalOps>0?'':'none';
+}
+
+function updSbKurs(){
+  G('ks-th').textContent='Rp'+cfg.kurs.thailand.toLocaleString('id-ID');
+  G('ks-cn').textContent='Rp'+cfg.kurs.china.toLocaleString('id-ID');
+  G('ks-jp').textContent='Rp'+cfg.kurs.jepang.toLocaleString('id-ID');
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function RDash(){
+  let now=new Date();
+  let today=now.toISOString().split('T')[0];
+  let totalOps=getTotalOps();
+  let bd=getOpsBreakdown();
+
+  // Aggregates
+  let totalOmset=orders.reduce((a,o)=>a+o.totalJual,0);
+  let totalModal=orders.reduce((a,o)=>a+o.hargaIdr,0); // total belanja (harga beli dalam IDR)
+  let totalFee=orders.reduce((a,o)=>a+o.biayaFee,0);
+  let totalCargo=orders.reduce((a,o)=>a+o.biayaCargo,0);
+  let totalDiskon=orders.reduce((a,o)=>a+(o.diskon||0),0);
+  let totalMasuk=orders.reduce((a,o)=>a+(o.dp||0),0);
+  let totalHutang=orders.reduce((a,o)=>a+(o.totalJual-(o.diskon||0)-(o.dp||0)),0);
+  let profitBersih=totalFee-totalOps;
+  let netoOmset=totalOmset-totalDiskon;
+
+  // Update hero
+  sh('db-kurs-th','Rp'+cfg.kurs.thailand.toLocaleString('id-ID'));
+  sh('db-kurs-cn','Rp'+cfg.kurs.china.toLocaleString('id-ID'));
+  sh('db-kurs-jp','Rp'+cfg.kurs.jepang.toLocaleString('id-ID'));
+  sh('db-t-order',orders.length);
+  sh('db-t-ops',rp(totalOps));
+  sh('db-time',now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
+  sh('db-profit-bersih',rp(profitBersih));
+  sh('db-profit-sub',profitBersih>=0?`🟢 Cuan! Fee ${rp(totalFee)} - Ops ${rp(totalOps)} = Untung ${rp(profitBersih)}`:`🔴 Masih Boncos! Fee ${rp(totalFee)} belum nutup Ops ${rp(totalOps)}, kurang ${rp(Math.abs(profitBersih))}`);
+  sh('db-omset',rp(netoOmset));
+  sh('db-modal',rp(totalModal));
+  sh('db-fee',rp(totalFee));
+  sh('db-diskon',rp(totalDiskon));
+  sh('db-cargo',rp(totalCargo));
+  sh('db-ops',rp(totalOps));
+
+  // ---- NERACA KEUANGAN ----
+  let neracaHtml=`
+    <div class="neraca-cat">📥 Pemasukan</div>
+    <div class="neraca-row"><span class="neraca-label">Omset Kotor (Total Tagihan Customer)</span><span class="neraca-val">${rp(totalOmset)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">(-) Diskon Diberikan ke Customer</span><span class="neraca-val" style="color:var(--amber)">-${rp(totalDiskon)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">= Omset Neto</span><span class="neraca-val">${rp(netoOmset)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Kas Masuk (Sudah Dibayar Customer)</span><span class="neraca-val green">${rp(totalMasuk)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Piutang (Belum Dibayar)</span><span class="neraca-val red">${rp(Math.max(totalHutang,0))}</span></div>
+    <div class="neraca-cat">📤 Pengeluaran</div>
+    <div class="neraca-row"><span class="neraca-label">Modal Belanja (Harga Beli IDR)</span><span class="neraca-val red">-${rp(totalModal)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Biaya Cargo Keseluruhan</span><span class="neraca-val red">-${rp(totalCargo)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Biaya Ops: Tiket</span><span class="neraca-val red">-${rp(bd.tiket)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Biaya Ops: Hotel</span><span class="neraca-val red">-${rp(bd.hotel)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Biaya Ops: Makan</span><span class="neraca-val red">-${rp(bd.makan)}</span></div>
+    <div class="neraca-row"><span class="neraca-label">Biaya Ops: Transport & Packing</span><span class="neraca-val red">-${rp(bd.trans)}</span></div>
+    ${bd.extra>0?`<div class="neraca-row"><span class="neraca-label">Biaya Ops: Lainnya</span><span class="neraca-val red">-${rp(bd.extra)}</span></div>`:''}
+    <div class="neraca-cat">💰 Hasil</div>
+    <div class="neraca-row"><span class="neraca-label">Gross Margin (Fee Jastip)</span><span class="neraca-val green">+${rp(totalFee)}</span></div>
+    <div class="neraca-row total-row">
+      <span class="neraca-label" style="font-weight:700;color:var(--text)">PROFIT BERSIH (Fee - Ops)</span>
+      <span class="neraca-val" style="font-size:18px;color:${profitBersih>=0?'var(--green)':'var(--red)'}">${profitBersih>=0?'+':''}${rp(profitBersih)}</span>
+    </div>
+  `;
+  sh('db-neraca',neracaHtml);
+
+  // ---- CUAN HARIAN ----
+  let days=[];
+  for(let i=6;i>=0;i--){let d=new Date(now);d.setDate(d.getDate()-i);days.push(d.toISOString().split('T')[0]);}
+  let maxDayCuan=0;
+  let dayData=days.map(d=>{
+    let dayOrders=orders.filter(o=>o.tanggal===d);
+    let omset=dayOrders.reduce((a,o)=>a+o.totalJual,0);
+    let fee=dayOrders.reduce((a,o)=>a+o.biayaFee,0);
+    let bayar=dayOrders.reduce((a,o)=>a+(o.dp||0),0);
+    let modal=dayOrders.reduce((a,o)=>a+o.hargaIdr,0);
+    if(fee>maxDayCuan)maxDayCuan=fee;
+    return{d,omset,fee,bayar,modal,n:dayOrders.length};
+  });
+  let harianHtml=dayData.map(x=>{
+    let pct=maxDayCuan>0?(x.fee/maxDayCuan*100):0;
+    let dayLabel=new Date(x.d+'T12:00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+    let isToday=x.d===today;
+    return`<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;${isToday?'font-weight:700;color:var(--text)':'color:var(--text2)'}">${dayLabel}${isToday?' 📍':''}</span>
+        <div style="display:flex;gap:12px;font-size:11px">
+          <span style="color:var(--green);font-family:var(--mono);font-weight:700">${rp(x.fee)}</span>
+          <span style="color:var(--text3)">${x.n} order</span>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${isToday?'var(--green)':'var(--accent)'}"></div></div>
+      ${x.n>0?`<div style="display:flex;gap:12px;font-size:11px;color:var(--text3);margin-top:3px"><span>Omset: ${rp(x.omset)}</span><span>Modal: ${rp(x.modal)}</span><span>Bayar: ${rp(x.bayar)}</span></div>`:''}
+    </div>`;
+  }).join('');
+  sh('db-harian',harianHtml||'<div style="color:var(--text3);font-size:13px">Belum ada data</div>');
+
+  // ---- BELANJA PER NEGARA ----
+  let byN={thailand:0,china:0,jepang:0};
+  let byNModal={thailand:0,china:0,jepang:0};
+  orders.forEach(o=>{byN[o.negara]=(byN[o.negara]||0)+o.totalJual;byNModal[o.negara]=(byNModal[o.negara]||0)+o.hargaIdr;});
+  let maxN=Math.max(...Object.values(byN),1);
+  let negaraHtml=Object.entries(byN).map(([n,v])=>{
+    let pct=v/maxN*100;
+    let modal=byNModal[n];
+    let fee=v-modal;
+    let countN=orders.filter(o=>o.negara===n).length;
+    // also compute in local currency
+    let localTotal=orders.filter(o=>o.negara===n).reduce((a,o)=>a+(o.hargaBeli||0),0);
+    let sym=SYM[n];
+    return`<div style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <span style="font-size:13px;font-weight:600">${FLAG[n]} ${n[0].toUpperCase()+n.slice(1)} <span style="font-size:11px;color:var(--text3);font-weight:400">(${countN} order)</span></span>
+        <span class="mono" style="font-weight:700">${rp(v)}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <div style="display:flex;gap:12px;font-size:11px;color:var(--text3);margin-top:4px;flex-wrap:wrap">
+        <span>Total lokal: <strong>${localTotal.toLocaleString('id-ID')} ${sym}</strong></span>
+        <span>Modal IDR: ${rp(modal)}</span>
+        <span>Fee: <span style="color:var(--green)">${rp(fee)}</span></span>
+      </div>
+    </div>`;
+  }).join('');
+  sh('db-negara',negaraHtml);
+
+  // ---- METODE PEMBAYARAN ----
+  let metodeMap={};
+  orders.forEach(o=>(o.payments||[]).forEach(p=>{
+    if(!metodeMap[p.metode])metodeMap[p.metode]={total:0,count:0};
+    metodeMap[p.metode].total+=p.jumlah;
+    metodeMap[p.metode].count++;
+  }));
+  let maxMet=Math.max(...Object.values(metodeMap).map(x=>x.total),1);
+  let metodeHtml=Object.entries(metodeMap).length?Object.entries(metodeMap).sort((a,b)=>b[1].total-a[1].total).map(([m,x])=>{
+    let pct=x.total/maxMet*100;
+    return`<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <span>${mbadge(m)}</span>
+        <span class="mono green" style="font-weight:700">${rp(x.total)}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill pf-green" style="width:${pct}%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:3px">${x.count} transaksi</div>
+    </div>`;
+  }).join(''):'<div style="color:var(--text3);font-size:13px">Belum ada pembayaran tercatat</div>';
+  sh('db-metode',metodeHtml);
+
+  // ---- CUSTOMER REPORT ----
+  let custNames=[...new Set(orders.map(o=>o.nama))].sort();
+  let custHtml=custNames.length?`
+    <div class="tw" style="border:none;box-shadow:none">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Customer</th><th>Jml Order</th>
+        <th>Total Belanja (Modal)</th><th>Total Tagihan</th>
+        <th>Diskon</th><th>Total Dibayar</th><th>Sisa Hutang</th>
+        <th>Fee Dihasilkan</th><th>Metode Favorit</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        ${custNames.map((nama,i)=>{
+          let cOrders=orders.filter(o=>o.nama===nama);
+          let cModal=cOrders.reduce((a,o)=>a+o.hargaIdr,0);
+          let cTagihan=cOrders.reduce((a,o)=>a+o.totalJual,0);
+          let cDiskon=cOrders.reduce((a,o)=>a+(o.diskon||0),0);
+          let cBayar=cOrders.reduce((a,o)=>a+(o.dp||0),0);
+          let cFee=cOrders.reduce((a,o)=>a+o.biayaFee,0);
+          let cSisa=cTagihan-cDiskon-cBayar;
+          // metode favorit
+          let mMap={};
+          cOrders.forEach(o=>(o.payments||[]).forEach(p=>{mMap[p.metode]=(mMap[p.metode]||0)+1;}));
+          let favMet=Object.entries(mMap).sort((a,b)=>b[1]-a[1])[0];
+          let allLunas=cOrders.every(o=>o.status==='lunas');
+          return`<tr>
+            <td style="color:var(--text3)">${i+1}</td>
+            <td><strong>${nama}</strong></td>
+            <td style="text-align:center">${cOrders.length}</td>
+            <td class="mono red">${rp(cModal)}</td>
+            <td class="mono">${rp(cTagihan)}</td>
+            <td class="mono amber">${cDiskon>0?rp(cDiskon):'—'}</td>
+            <td class="mono green">${rp(cBayar)}</td>
+            <td class="mono" style="color:${cSisa>0?'var(--red)':'var(--green)'}"><strong>${rp(Math.max(cSisa,0))}</strong></td>
+            <td class="mono green">${rp(cFee)}</td>
+            <td>${favMet?mbadge(favMet[0]):'<span style="color:var(--text3)">—</span>'}</td>
+            <td>${allLunas?'<span class="badge b-lunas">Semua Lunas</span>':cSisa>0?'<span class="badge b-hutang">Ada Hutang</span>':'<span class="badge b-dp">Sebagian</span>'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+    </div>`:'<div class="empty"><div class="empty-ico">👥</div><div class="empty-title">Belum ada customer</div></div>';
+  sh('db-customer-report',custHtml);
+
+  // ---- SHOP TABLE (Kurs Detail) ----
+  if(!orders.length){G('db-shop-empty').classList.remove('hidden');G('db-shop-body').innerHTML='';return;}
+  G('db-shop-empty').classList.add('hidden');
+  G('db-shop-body').innerHTML=orders.map((o,i)=>{
+    let thbVal=o.negara==='thailand'?`<span class="shop-currency thb">${(o.hargaBeli||0).toLocaleString('id-ID')} THB</span>`:'<span style="color:var(--text3)">—</span>';
+    let cnyVal=o.negara==='china'   ?`<span class="shop-currency cny">${(o.hargaBeli||0).toLocaleString('id-ID')} CNY</span>`:'<span style="color:var(--text3)">—</span>';
+    let jpyVal=o.negara==='jepang'  ?`<span class="shop-currency jpy">${(o.hargaBeli||0).toLocaleString('id-ID')} JPY</span>`:'<span style="color:var(--text3)">—</span>';
+    return`<tr>
+      <td>${o.barang}</td>
+      <td>${o.nama}</td>
+      <td>${nbadge(o.negara)}</td>
+      <td class="mono">${thbVal}</td>
+      <td class="mono">${cnyVal}</td>
+      <td class="mono">${jpyVal}</td>
+      <td class="mono"><strong>${rp(o.hargaIdr)}</strong></td>
+      <td><span class="tag">${o.tanggal||'—'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function P(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));
+  G('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(e=>{if(e.getAttribute('onclick').includes("'"+p+"'"))e.classList.add('active');});
+  if(p==='dashboard')RDash();
+  if(p==='list')RL();
+  if(p==='customer')RC();
+  if(p==='laporan')RLap();
+  if(p==='analisis')RAnalisis();
+}
+
+// ============================================================
+// TOTAL OPS
+// ============================================================
+function getTotalOps(){
+  let o=cfg.ops;
+  let tiket=(o.tiketPP||0)+(o.tiketBagasi||0)+(o.tiketTransport||0);
+  let hotel=(o.hotelMalam||0)*(o.hotelN||0);
+  let makan=(o.makanHari||0)*(o.makanN||0);
+  let trans=(o.trans||0)+(o.packing||0)+(o.wisata||0);
+  let extra=opsExtra.reduce((a,x)=>a+(x.jumlah||0),0);
+  return tiket+hotel+makan+trans+extra;
+}
+
+function getOpsBreakdown(){
+  let o=cfg.ops;
+  let tiket=(o.tiketPP||0)+(o.tiketBagasi||0)+(o.tiketTransport||0);
+  let hotel=(o.hotelMalam||0)*(o.hotelN||0);
+  let makan=(o.makanHari||0)*(o.makanN||0);
+  let trans=(o.trans||0)+(o.packing||0)+(o.wisata||0);
+  let extra=opsExtra.reduce((a,x)=>a+(x.jumlah||0),0);
+  return{tiket,hotel,makan,trans,extra,total:tiket+hotel+makan+trans+extra};
+}
+
+function updOps(){
+  let hotel=gn('op-hotel-malam')*gn('op-hotel-n');
+  let makan=gn('op-makan-hari')*gn('op-makan-n');
+  sv('op-hotel-total',Math.round(hotel));
+  sv('op-makan-total',Math.round(makan));
+  let tiket=gn('op-tiket-pp')+gn('op-tiket-bagasi')+gn('op-tiket-transport');
+  let trans=gn('op-trans')+gn('op-packing')+gn('op-wisata');
+  let extra=opsExtra.reduce((a,x)=>a+(x.jumlah||0),0);
+  let total=tiket+hotel+makan+trans+extra;
+  sh('rec-tiket',rp(tiket));sh('rec-hotel',rp(hotel));sh('rec-makan',rp(makan));
+  sh('rec-trans',rp(trans));sh('rec-extra',rp(extra));sh('rec-total',rp(total));
+  G('sb-ops-total').textContent=rp(total);
+  hitung();
+}
+
+// ============================================================
+// OPS EXTRA ROWS
+// ============================================================
+function addOpsRow(nama='',jumlah=0){
+  let id=Date.now();
+  opsExtra.push({id,nama,jumlah});
+  renderOpsExtra();saveExtra();updOps();
+}
+
+function renderOpsExtra(){
+  let cont=G('ops-extra-list');
+  if(!cont)return;
+  if(!opsExtra.length){cont.innerHTML='<div style="font-size:13px;color:var(--text3);margin-bottom:8px">Belum ada biaya tambahan lainnya.</div>';return;}
+  cont.innerHTML=opsExtra.map(x=>`
+    <div class="fg" style="margin-bottom:8px">
+      <div class="f"><label class="fl">Nama Biaya</label>
+        <input type="text" value="${x.nama}" onchange="updExtraNama(${x.id},this.value)" placeholder="mis: visa, oleh-oleh pribadi…">
+      </div>
+      <div class="f"><label class="fl">Jumlah (IDR)</label>
+        <input type="number" value="${x.jumlah}" onchange="updExtraJml(${x.id},this.value)" placeholder="0">
+      </div>
+      <div class="f" style="justify-content:flex-end;padding-top:20px">
+        <button class="btn btn-d btn-sm" onclick="delExtra(${x.id})">Hapus</button>
+      </div>
+    </div>`).join('');
+}
+
+function updExtraNama(id,v){let x=opsExtra.find(e=>e.id===id);if(x)x.nama=v;saveExtra();}
+function updExtraJml(id,v){let x=opsExtra.find(e=>e.id===id);if(x)x.jumlah=parseFloat(v)||0;saveExtra();updOps();}
+function delExtra(id){opsExtra=opsExtra.filter(e=>e.id!==id);renderOpsExtra();saveExtra();updOps();}
+
+// ============================================================
+// FORM INPUT
+// ============================================================
+function updN(){
+  let n=gv('in-negara');
+  sv('in-kurs',cfg.kurs[n]);
+  sv('in-fee',cfg.fee[n]);
+  hitung();
+}
+
+function toggleDP(){
+  G('dp-wrap').classList.toggle('hidden',gv('in-status')!=='dp');
+}
+
+function hitung(){
+  let hb=gn('in-hb'),kurs=gn('in-kurs'),n=gv('in-negara');
+  let cargo=gv('in-cargo'),berat=gn('in-berat'),fee=gn('in-fee'),tmb=gn('in-tmb');
+  let hIdr=hb*kurs;
+  let cargoCost=(cfg[cargo]||{})[n]||0;
+  let cargoTotal=cargoCost*berat;
+  let feeAmt=hIdr*(fee/100);
+  let hpp=hIdr+cargoTotal+tmb;
+  let totalJual=hpp+feeAmt;
+  let margin=totalJual>0?(feeAmt/totalJual*100):0;
+  sh('c-idr',rp(hIdr));
+  sh('c-cargo',rp(cargoTotal)+' <span style="color:var(--text3);font-size:11px">('+cargo+' '+berat+'kg)</span>');
+  sh('c-tmb',rp(tmb));
+  sh('c-fee','<span class="green">'+rp(feeAmt)+'</span> <span style="color:var(--text3);font-size:11px">('+fee+'%)</span>');
+  sh('c-total',rp(totalJual));
+  sh('c-hpp',rp(hpp));
+  sh('c-profit',rp(feeAmt));
+  sh('c-margin',margin.toFixed(1)+'%');
+  sh('c-crate',rp(cargoCost)+'/kg');
+  // ops status per item
+  let totalOps=getTotalOps();
+  let feeMinPct=totalOps>0&&hIdr>0?((totalOps/orders.length||1)/hIdr*100):0;
+  sh('hint-fee-min',totalOps>0&&hIdr>0?feeMinPct.toFixed(1)+'%':'set ops dulu');
+  let statusHtml='—';
+  if(totalOps>0&&feeAmt>0){
+    let opsPerOrder=totalOps/Math.max(orders.length,1);
+    if(feeAmt>=opsPerOrder*1.3)statusHtml='<span class="green">✅ Aman cuan</span>';
+    else if(feeAmt>=opsPerOrder)statusHtml='<span class="amber">⚠️ Tipis BEP</span>';
+    else statusHtml='<span class="red">🔴 Boncos!</span>';
+  }
+  sh('c-ops-status',statusHtml);
+}
+
+function tambah(){
+  let nama=gv('in-nama').trim(),barang=gv('in-barang').trim(),hb=gn('in-hb');
+  if(!nama){alert('Nama pembeli wajib diisi!');return;}
+  if(!barang){alert('Nama barang wajib diisi!');return;}
+  if(!hb){alert('Harga beli wajib diisi!');return;}
+  let n=gv('in-negara'),kurs=gn('in-kurs'),cargo=gv('in-cargo'),berat=gn('in-berat');
+  let fee=gn('in-fee'),tmb=gn('in-tmb'),status=gv('in-status'),tgl=gv('in-tgl');
+  let hIdr=hb*kurs;
+  let cargoCost=(cfg[cargo]||{})[n]||0;
+  let cargoTotal=cargoCost*berat;
+  let feeAmt=hIdr*(fee/100);
+  let hpp=hIdr+cargoTotal+tmb;
+  let totalJual=hpp+feeAmt;
+  let dp=status==='dp'?gn('in-dp'):(status==='lunas'?totalJual:0);
+  orders.push({id:Date.now(),nama,barang,negara:n,kurs,hargaBeli:hb,hargaIdr:hIdr,biayaCargo:cargoTotal,biayaFee:feeAmt,biayaTmb:tmb,hpp,totalJual,cargo,berat,fee,tanggal:tgl,status,dp});
+  saveData();
+  alert('✅ Order berhasil disimpan!');
+  resetF();
+}
+
+function resetF(){
+  sv('in-nama','');sv('in-barang','');sv('in-hb','');sv('in-berat','0.5');
+  sv('in-dp','');sv('in-status','hutang');sv('in-tmb','0');
+  G('dp-wrap').classList.add('hidden');updN();
+}
+
+// ============================================================
+// BADGES / TAGS
+// ============================================================
+function nbadge(n){let c={thailand:'b-th',china:'b-cn',jepang:'b-jp'};return`<span class="badge ${c[n]}">${FLAG[n]} ${n[0].toUpperCase()+n.slice(1)}</span>`}
+function sbadge(s){let c={lunas:'b-lunas',hutang:'b-hutang',dp:'b-dp'};let l={lunas:'Lunas',hutang:'Belum Bayar',dp:'DP'};return`<span class="badge ${c[s]}">${l[s]}</span>`}
+
+// ============================================================
+// LIST ORDER
+// ============================================================
+function RL(){
+  let fN=gv('fl-neg'),fS=gv('fl-sta'),fC=gv('fl-car'),fQ=gv('fl-q').toLowerCase();
+  let data=orders.filter(o=>(!fN||o.negara===fN)&&(!fS||o.status===fS)&&(!fC||o.cargo===fC)&&(!fQ||o.nama.toLowerCase().includes(fQ)||o.barang.toLowerCase().includes(fQ)));
+  let om=data.reduce((a,o)=>a+o.totalJual,0);
+  let ca=data.reduce((a,o)=>a+o.biayaCargo,0);
+  let hu=data.reduce((a,o)=>a+(o.totalJual-(o.dp||0)),0);
+  let pr=data.reduce((a,o)=>a+o.biayaFee,0);
+  sh('list-mg',`
+    <div class="m"><div class="m-label">Total Omset</div><div class="m-val">${rp(om)}</div></div>
+    <div class="m"><div class="m-label">Total Cargo</div><div class="m-val">${rp(ca)}</div></div>
+    <div class="m"><div class="m-label">Total Piutang</div><div class="m-val red">${rp(hu)}</div></div>
+    <div class="m"><div class="m-label">Total Fee/Profit</div><div class="m-val green">${rp(pr)}</div></div>
+    <div class="m"><div class="m-label">Jumlah Order</div><div class="m-val">${data.length}</div></div>
+  `);
+  if(!data.length){G('list-body').innerHTML='';G('list-empty').classList.remove('hidden');return;}
+  G('list-empty').classList.add('hidden');
+  G('list-body').innerHTML=data.map((o,i)=>{
+    let sisa=o.totalJual-(o.dp||0);
+    // compute display in all 3 currencies
+    let thbVal = o.negara==='thailand' ? (o.hargaBeli||0).toLocaleString('id-ID')+' <span class="shop-currency thb">THB</span>' : '<span style="color:var(--text3)">—</span>';
+    let cnyVal = o.negara==='china'    ? (o.hargaBeli||0).toLocaleString('id-ID')+' <span class="shop-currency cny">CNY</span>' : '<span style="color:var(--text3)">—</span>';
+    let jpyVal = o.negara==='jepang'   ? (o.hargaBeli||0).toLocaleString('id-ID')+' <span class="shop-currency jpy">JPY</span>' : '<span style="color:var(--text3)">—</span>';
+    return`<tr>
+      <td style="color:var(--text3)">${i+1}</td>
+      <td><span class="tag">${o.tanggal||'-'}</span></td>
+      <td><strong>${o.nama}</strong></td>
+      <td>${o.barang}</td>
+      <td>${nbadge(o.negara)}</td>
+      <td class="mono">${thbVal}</td>
+      <td class="mono">${cnyVal}</td>
+      <td class="mono">${jpyVal}</td>
+      <td class="mono">${rp(o.hargaIdr)}</td>
+      <td class="mono">${rp(o.biayaCargo)}<br><span style="font-size:11px;color:var(--text3)">${o.cargo} ${o.berat}kg</span></td>
+      <td class="mono green">${rp(o.biayaFee)}<br><span style="font-size:11px;color:var(--text3)">${o.fee}%</span></td>
+      <td class="mono"><strong>${rp(o.totalJual)}</strong></td>
+      <td class="mono green">${rp(o.dp||0)}</td>
+      <td class="mono" style="color:${sisa>0?'var(--red)':'var(--green)'}">${rp(sisa)}</td>
+      <td>${sbadge(o.status)}</td>
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${o.status!=='lunas'?`<button class="btn btn-ok btn-sm" onclick="lunas(${o.id})">Lunas</button>`:''}
+        <button class="btn btn-d btn-sm" onclick="hapus(${o.id})">Hapus</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function lunas(id){
+  let o=orders.find(x=>x.id===id);if(!o)return;
+  let tagihanFinal=o.totalJual-(o.diskon||0);
+  let sisa=tagihanFinal-(o.dp||0);
+  if(sisa>0){
+    if(!o.payments)o.payments=[];
+    o.payments.push({id:Date.now(),jumlah:sisa,metode:'Tunai',tgl:new Date().toISOString().split('T')[0],catatan:'Lunas manual'});
+    o.dp=tagihanFinal;o.metodeBayar='Tunai';
+  }
+  o.status='lunas';saveData();RL();
+}
+function hapus(id){if(!confirm('Hapus order ini?'))return;orders=orders.filter(x=>x.id!==id);saveData();RL();}
+
+// ============================================================
+// CUSTOMER — payment modal state
+// ============================================================
+let _modalOrderId = null;
+let _diskonOrderId = null;
+
+const METODE_ICON = {
+  'BCA':'🏦','Mandiri':'🏦','BNI':'🏦','ShopeePay':'🛍️','QRIS':'📱','Tunai':'💵','Belum Bayar':'❌'
+};
+const METODE_COLOR = {
+  'BCA':'b-th','Mandiri':'b-th','BNI':'b-th','ShopeePay':'b-lunas','QRIS':'b-dp','Tunai':'b-cn','Belum Bayar':'b-hutang'
+};
+
+function mbadge(m){
+  let ic=METODE_ICON[m]||'💳', cl=METODE_COLOR[m]||'b-dp';
+  return `<span class="badge ${cl}">${ic} ${m||'—'}</span>`;
+}
+
+function RC(){
+  let sel=gv('fl-cust');
+  let fMet=gv('fl-metode');
+  let names=[...new Set(orders.map(o=>o.nama))].sort();
+  let cur=gv('fl-cust');
+  G('fl-cust').innerHTML='<option value="">— Semua Customer —</option>'+names.map(n=>`<option value="${n}" ${n===cur?'selected':''}>${n}</option>`).join('');
+  if(cur)sv('fl-cust',cur);
+  sel=gv('fl-cust');
+  let allData=sel?orders.filter(o=>o.nama===sel):[...orders];
+  // filter by metode if selected
+  let data=fMet?allData.filter(o=>{
+    if(fMet==='Belum Bayar') return o.status!=='lunas'&&!(o.payments&&o.payments.length);
+    return (o.payments||[]).some(p=>p.metode===fMet);
+  }):allData;
+  if(!allData.length){sh('cust-content','<div class="empty"><div class="empty-ico">👥</div><div class="empty-title">Belum ada customer</div></div>');return;}
+  // metrics dari semua data (tanpa filter metode)
+  let tTagihan=allData.reduce((a,o)=>a+(o.totalJual-(o.diskon||0)),0);
+  let tDiskon=allData.reduce((a,o)=>a+(o.diskon||0),0);
+  let tBayar=allData.reduce((a,o)=>a+(o.dp||0),0);
+  let tHutang=tTagihan-tBayar;
+  let tCargo=allData.reduce((a,o)=>a+o.biayaCargo,0);
+  // metode breakdown
+  let metodeMap={};
+  allData.forEach(o=>(o.payments||[]).forEach(p=>{metodeMap[p.metode]=(metodeMap[p.metode]||0)+p.jumlah;}));
+  let metodeHtml=Object.entries(metodeMap).map(([m,v])=>`<span class="badge ${METODE_COLOR[m]||'b-dp'}" style="margin-right:4px;margin-bottom:4px">${METODE_ICON[m]||'💳'} ${m}: ${rp(v)}</span>`).join('');
+  let alertH=tHutang>0
+    ?`<div class="alert al-bad"><span class="ai">⚠️</span><span>${sel||'Ada customer'} masih punya hutang <strong>${rp(tHutang)}</strong>. Segera tagih!</span></div>`
+    :`<div class="alert al-ok"><span class="ai">✅</span><span>Semua pembayaran sudah lunas!</span></div>`;
+  let rows=data.map((o,i)=>{
+    let diskon=o.diskon||0;
+    let tagihanFinal=o.totalJual-diskon;
+    let totalBayar=o.dp||0;
+    let sisa=tagihanFinal-totalBayar;
+    let lastPay=(o.payments&&o.payments.length)?o.payments[o.payments.length-1]:null;
+    let payHistHtml=(o.payments&&o.payments.length)?o.payments.map(p=>`
+      <div style="display:flex;gap:6px;align-items:center;font-size:11px;padding:3px 0;border-bottom:1px solid var(--border)">
+        <span class="tag">${p.tgl||'-'}</span>
+        ${mbadge(p.metode)}
+        <span class="mono green" style="font-weight:700">${rp(p.jumlah)}</span>
+        ${p.catatan?`<span style="color:var(--text3)">${p.catatan}</span>`:''}
+      </div>`).join(''):'<div style="font-size:11px;color:var(--text3);padding:4px 0">Belum ada riwayat bayar</div>';
+    return`<tr>
+      <td style="color:var(--text3)">${i+1}</td>
+      <td><span class="tag">${o.tanggal||'-'}</span></td>
+      ${!sel?`<td><strong>${o.nama}</strong></td>`:''}
+      <td>${o.barang}</td>
+      <td>${nbadge(o.negara)}</td>
+      <td class="mono">${rp(o.totalJual)}</td>
+      <td class="mono amber">${diskon>0?rp(diskon):'—'}</td>
+      <td class="mono"><strong>${rp(tagihanFinal)}</strong></td>
+      <td class="mono green">${rp(totalBayar)}</td>
+      <td class="mono" style="color:${sisa>0?'var(--red)':'var(--green)'};font-weight:700">${rp(sisa)}</td>
+      <td>${lastPay?mbadge(lastPay.metode):'<span style="color:var(--text3);font-size:12px">—</span>'}</td>
+      <td>${sbadge(o.status)}</td>
+      <td>
+        <div style="margin-bottom:6px">${payHistHtml}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px">
+          ${o.status!=='lunas'?`<button class="btn btn-ok btn-sm" onclick="bukaModal(${o.id})">💳 Bayar</button>`:''}
+          <button class="btn btn-s btn-sm" onclick="bukaDiskon(${o.id})">🏷️ Diskon</button>
+          ${o.status!=='lunas'?`<button class="btn btn-p btn-sm" onclick="lunas(${o.id});RC()">✓ Lunas</button>`:''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  sh('cust-content',`
+    <div class="mg">
+      <div class="m"><div class="m-label">Total Tagihan</div><div class="m-val">${rp(tTagihan)}</div><div class="m-sub">setelah diskon</div></div>
+      <div class="m"><div class="m-label">Total Diskon</div><div class="m-val amber">${rp(tDiskon)}</div><div class="m-sub">diberikan ke customer</div></div>
+      <div class="m"><div class="m-label">Total Dibayar</div><div class="m-val green">${rp(tBayar)}</div><div class="m-sub">semua metode</div></div>
+      <div class="m"><div class="m-label">Sisa Hutang</div><div class="m-val red">${rp(tHutang)}</div><div class="m-sub">belum terbayar</div></div>
+      <div class="m"><div class="m-label">Total Cargo</div><div class="m-val">${rp(tCargo)}</div></div>
+      <div class="m"><div class="m-label">Jumlah Order</div><div class="m-val">${allData.length}</div></div>
+    </div>
+    ${metodeHtml?`<div class="card" style="padding:14px 16px;margin-bottom:14px"><div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Rekapitulasi Metode Pembayaran</div><div style="display:flex;flex-wrap:wrap;gap:4px">${metodeHtml}</div></div>`:''}
+    ${alertH}
+    <div class="tw"><table>
+      <thead><tr>
+        <th>#</th><th>Tgl Order</th>
+        ${!sel?'<th>Customer</th>':''}
+        <th>Barang</th><th>Negara</th>
+        <th>Harga Asli</th>
+        <th style="color:var(--amber)">Diskon</th>
+        <th>Total Tagihan</th>
+        <th style="color:var(--green)">Total Dibayar</th>
+        <th>Sisa Hutang</th>
+        <th>Metode Terakhir</th>
+        <th>Status</th>
+        <th style="min-width:200px">Riwayat & Aksi</th>
+      </tr></thead>
+      <tbody>${rows||'<tr><td colspan="20" style="text-align:center;padding:20px;color:var(--text3)">Tidak ada data sesuai filter</td></tr>'}</tbody>
+    </table></div>
+  `);
+}
+
+// ============================================================
+// MODAL BAYAR
+// ============================================================
+function bukaModal(id){
+  let o=orders.find(x=>x.id===id);
+  if(!o)return;
+  _modalOrderId=id;
+  let diskon=o.diskon||0;
+  let tagihanFinal=o.totalJual-diskon;
+  let prev=o.dp||0;
+  let sisa=tagihanFinal-prev;
+  sh('modal-title','Catat Pembayaran — '+o.nama);
+  sh('modal-sub',o.barang+' · '+nbadge(o.negara));
+  sv('m-jumlah',sisa>0?sisa:'');
+  sv('m-diskon',0);
+  sv('m-catatan','');
+  sv('m-tgl-bayar',new Date().toISOString().split('T')[0]);
+  sh('mc-tagihan',rp(tagihanFinal));
+  sh('mc-prev',rp(prev));
+  sh('mc-diskon',rp(0));
+  sh('mc-bayar',rp(sisa));
+  sh('mc-sisa',rp(0));
+  let ov=G('modal-overlay');ov.style.display='flex';
+  setTimeout(()=>G('m-jumlah').focus(),100);
+}
+
+function updModalSisa(){
+  let o=orders.find(x=>x.id===_modalOrderId);if(!o)return;
+  let diskon=(o.diskon||0)+gn('m-diskon');
+  let tagihanFinal=o.totalJual-diskon;
+  let prev=o.dp||0;
+  let bayar=gn('m-jumlah');
+  let sisa=tagihanFinal-prev-bayar;
+  sh('mc-tagihan',rp(tagihanFinal));
+  sh('mc-prev',rp(prev));
+  sh('mc-diskon',rp(gn('m-diskon')));
+  sh('mc-bayar',rp(bayar));
+  sh('mc-sisa','<span style="color:'+(sisa<=0?'var(--green)':'var(--red)')+'">'+rp(Math.max(sisa,0))+'</span>');
+}
+
+function konfirmasiBayar(){
+  let o=orders.find(x=>x.id===_modalOrderId);if(!o)return;
+  let bayar=gn('m-jumlah');
+  let diskonTambah=gn('m-diskon');
+  let metode=gv('m-metode');
+  let tgl=gv('m-tgl-bayar')||new Date().toISOString().split('T')[0];
+  let catatan=gv('m-catatan');
+  if(!bayar&&!diskonTambah){alert('Masukkan jumlah bayar atau diskon!');return;}
+  // tambah diskon
+  if(diskonTambah>0)o.diskon=(o.diskon||0)+diskonTambah;
+  // tambah bayar
+  if(bayar>0){
+    if(!o.payments)o.payments=[];
+    o.payments.push({id:Date.now(),jumlah:bayar,metode,tgl,catatan});
+    o.dp=(o.dp||0)+bayar;
+    o.metodeBayar=metode;
+  }
+  // cek lunas
+  let tagihanFinal=o.totalJual-(o.diskon||0);
+  if(o.dp>=tagihanFinal){o.status='lunas';o.dp=tagihanFinal;}
+  else if(o.dp>0)o.status='dp';
+  saveData();
+  tutupModal();
+  RC();
+}
+
+function tutupModal(){G('modal-overlay').style.display='none';_modalOrderId=null;}
+G('modal-overlay').addEventListener('click',function(e){if(e.target===this)tutupModal();});
+
+// ============================================================
+// MODAL DISKON
+// ============================================================
+function bukaDiskon(id){
+  let o=orders.find(x=>x.id===id);if(!o)return;
+  _diskonOrderId=id;
+  sh('dsc-sub',o.barang+' · '+o.nama);
+  sv('dsc-nominal',o.diskon||0);
+  sv('dsc-pct',0);
+  updDiskonPreview();
+  G('modal-diskon-overlay').style.display='flex';
+}
+
+function updDiskonPreview(){
+  let o=orders.find(x=>x.id===_diskonOrderId);if(!o)return;
+  let d=gn('dsc-nominal');
+  let pct=o.totalJual>0?(d/o.totalJual*100):0;
+  sv('dsc-pct',pct.toFixed(1));
+  sh('dsc-asli',rp(o.totalJual));
+  sh('dsc-val',rp(d));
+  sh('dsc-final',rp(Math.max(o.totalJual-d,0)));
+}
+
+function updDiskonFromPct(){
+  let o=orders.find(x=>x.id===_diskonOrderId);if(!o)return;
+  let pct=gn('dsc-pct');
+  let d=o.totalJual*(pct/100);
+  sv('dsc-nominal',Math.round(d));
+  updDiskonPreview();
+}
+
+function simpanDiskon(){
+  let o=orders.find(x=>x.id===_diskonOrderId);if(!o)return;
+  let d=gn('dsc-nominal');
+  if(d>o.totalJual){alert('Diskon tidak boleh melebihi harga jual!');return;}
+  o.diskon=d;
+  let tagihanFinal=o.totalJual-d;
+  if((o.dp||0)>=tagihanFinal&&tagihanFinal>0){o.status='lunas';}
+  saveData();
+  G('modal-diskon-overlay').style.display='none';
+  _diskonOrderId=null;
+  RC();
+}
+G('modal-diskon-overlay').addEventListener('click',function(e){if(e.target===this){G('modal-diskon-overlay').style.display='none';_diskonOrderId=null;}});
+
+// ============================================================
+// LAPORAN
+// ============================================================
+function getRange(per,ref){
+  let d=new Date(ref);
+  if(per==='harian')return[ref,ref];
+  if(per==='mingguan'){let day=d.getDay();let m=new Date(d);m.setDate(d.getDate()-(day===0?6:day-1));let s=new Date(m);s.setDate(m.getDate()+6);return[m.toISOString().split('T')[0],s.toISOString().split('T')[0]];}
+  if(per==='bulanan'){let y=d.getFullYear(),mo=d.getMonth();return[new Date(y,mo,1).toISOString().split('T')[0],new Date(y,mo+1,0).toISOString().split('T')[0]];}
+  if(per==='tahunan'){let y=d.getFullYear();return[y+'-01-01',y+'-12-31'];}
+  return[null,null];
+}
+
+function RLap(){
+  let per=gv('lp-per'),ref=gv('lp-tgl')||new Date().toISOString().split('T')[0];
+  let target=gn('lp-target')||10000000;
+  let data=per==='batch'?[...orders]:orders.filter(o=>{let[s,e]=getRange(per,ref);return o.tanggal>=s&&o.tanggal<=e;});
+  let om=data.reduce((a,o)=>a+o.totalJual,0);
+  let totDiskon=data.reduce((a,o)=>a+(o.diskon||0),0);
+  let omNet=om-totDiskon;
+  let pr=data.reduce((a,o)=>a+o.biayaFee,0);
+  let ca=data.reduce((a,o)=>a+o.biayaCargo,0);
+  let mk=data.reduce((a,o)=>a+(o.dp||0),0);
+  let hu=omNet-mk;
+  let pct=Math.min(om/target*100,100);
+  let byN={thailand:0,china:0,jepang:0};data.forEach(o=>byN[o.negara]=(byN[o.negara]||0)+o.totalJual);
+  let sc={lunas:0,dp:0,hutang:0};data.forEach(o=>sc[o.status]++);
+  let pLabel={harian:'Hari Ini',mingguan:'Minggu Ini',bulanan:'Bulan Ini',tahunan:'Tahun Ini',batch:'1 Batch Penuh'};
+  let rStr=per!=='batch'?' — '+getRange(per,ref).join(' s/d '):'';
+  let totalOps=getTotalOps();
+  let netProfit=pr-totalOps;
+  let alertHtml=pct>=100
+    ?`<div class="alert al-ok"><span class="ai">🏆</span><span><strong>TARGET TERCAPAI!</strong> Omset ${rp(om)} melampaui target ${rp(target)}. Kerja bagus!</span></div>`
+    :pct>=70?`<div class="alert al-warn"><span class="ai">📈</span><span>Sudah ${pct.toFixed(1)}% dari target. Butuh <strong>${rp(target-om)}</strong> lagi.</span></div>`
+    :`<div class="alert al-bad"><span class="ai">⚡</span><span>Baru ${pct.toFixed(1)}% dari target. Butuh <strong>${rp(target-om)}</strong> lagi mencapai ${rp(target)}.</span></div>`;
+  let opsAlert=totalOps>0?(netProfit>0
+    ?`<div class="alert al-ok"><span class="ai">💰</span><span>Fee jastip (${rp(pr)}) sudah cover biaya operasional (${rp(totalOps)}). <strong>Cuan bersih: ${rp(netProfit)}</strong></span></div>`
+    :`<div class="alert al-bad"><span class="ai">🔴</span><span>Fee jastip (${rp(pr)}) BELUM cukup cover biaya operasional (${rp(totalOps)}). <strong>Masih boncos: ${rp(Math.abs(netProfit))}</strong></span></div>`)
+    :'';
+  let pfClass=pct>=100?'pf-green':pct>=70?'pf-amber':'pf-red';
+  let detailRows=data.map(o=>{
+    let diskon=o.diskon||0;
+    let tagihanFinal=o.totalJual-diskon;
+    let sisa=tagihanFinal-(o.dp||0);
+    let lastPay=(o.payments&&o.payments.length)?o.payments[o.payments.length-1]:null;
+    return`<tr>
+      <td><span class="tag">${o.tanggal||'-'}</span></td><td>${o.nama}</td><td>${o.barang}</td>
+      <td>${nbadge(o.negara)}</td>
+      <td class="mono">${rp(o.totalJual)}</td>
+      <td class="mono amber">${diskon>0?rp(diskon):'—'}</td>
+      <td class="mono"><strong>${rp(tagihanFinal)}</strong></td>
+      <td class="mono green">${rp(o.dp||0)}</td>
+      <td class="mono" style="color:${sisa>0?'var(--red)':'var(--green)'}">${rp(sisa)}</td>
+      <td>${lastPay?mbadge(lastPay.metode):'—'}</td>
+      <td>${sbadge(o.status)}</td>
+    </tr>`;}).join('');
+  sh('lap-content',`
+    <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Periode: <strong>${pLabel[per]}</strong><span style="color:var(--text3)">${rStr}</span></div>
+    ${alertHtml}${opsAlert}
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px"><span>Progress Target Omset</span><span class="mono">${rp(om)} / ${rp(target)}</span></div>
+      <div class="pb"><div class="pf ${pfClass}" style="width:${pct}%"></div></div>
+      <div style="text-align:right;font-size:12px;color:var(--text3);margin-top:5px">${pct.toFixed(1)}% · ${data.length} order</div>
+    </div>
+    <div class="mg">
+      <div class="m"><div class="m-label">Total Omset Kotor</div><div class="m-val">${rp(om)}</div></div>
+      <div class="m"><div class="m-label">Total Diskon</div><div class="m-val amber">${rp(totDiskon)}</div></div>
+      <div class="m"><div class="m-label">Omset Neto</div><div class="m-val">${rp(omNet)}</div><div class="m-sub">setelah diskon</div></div>
+      <div class="m"><div class="m-label">Total Fee Jastip</div><div class="m-val green">${rp(pr)}</div></div>
+      <div class="m"><div class="m-label">Biaya Operasional</div><div class="m-val red">${rp(totalOps)}</div></div>
+      <div class="m"><div class="m-label">Profit Bersih</div><div class="m-val ${netProfit>=0?'green':'red'}">${rp(netProfit)}</div></div>
+      <div class="m"><div class="m-label">Total Cargo</div><div class="m-val">${rp(ca)}</div></div>
+      <div class="m"><div class="m-label">Kas Masuk</div><div class="m-val green">${rp(mk)}</div></div>
+      <div class="m"><div class="m-label">Piutang</div><div class="m-val red">${rp(hu)}</div></div>
+      <div class="m"><div class="m-label">Jumlah Order</div><div class="m-val">${data.length}</div></div>
+    </div>
+    <div class="tc">
+      <div class="card">
+        <div class="card-title"><span>🌏</span> Omset per Negara</div>
+        ${Object.entries(byN).map(([n,v])=>{let p=om>0?(v/om*100):0;return`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:5px"><span>${FLAG[n]} ${n[0].toUpperCase()+n.slice(1)}</span><span class="mono">${rp(v)} (${p.toFixed(1)}%)</span></div><div class="pb"><div class="pf pf-dark" style="width:${p}%"></div></div></div>`;}).join('')}
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💳</span> Status Pembayaran</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge b-lunas">Lunas</span><span class="mono">${sc.lunas} order</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge b-dp">DP</span><span class="mono">${sc.dp} order</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge b-hutang">Belum Bayar</span><span class="mono">${sc.hutang} order</span></div>
+          <hr class="div" style="margin:4px 0">
+          <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--text2)">Rate Lunas</span><strong>${data.length>0?(sc.lunas/data.length*100).toFixed(1):0}%</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--text2)">Avg per Order</span><strong class="mono">${data.length>0?rp(om/data.length):rp(0)}</strong></div>
+        </div>
+      </div>
+    </div>
+    ${data.length?`<div class="card"><div class="card-title"><span>📋</span> Rincian Order</div>
+      <div class="tw" style="border:none;box-shadow:none"><table>
+        <thead><tr><th>Tgl</th><th>Pembeli</th><th>Barang</th><th>Negara</th><th>Harga Jual</th><th>Diskon</th><th>Tagihan Final</th><th>Sudah Bayar</th><th>Sisa</th><th>Metode</th><th>Status</th></tr></thead>
+        <tbody>${detailRows}</tbody>
+      </table></div></div>`:''}
+  `);
+}
+
+// ============================================================
+// ANALISIS OPERASIONAL (halaman utama)
+// ============================================================
+function RAnalisis(){
+  let bd=getOpsBreakdown();
+  let totalOps=bd.total;
+  let totalFee=orders.reduce((a,o)=>a+o.biayaFee,0);
+  let totalHargaIdr=orders.reduce((a,o)=>a+o.hargaIdr,0);
+  let netProfit=totalFee-totalOps;
+  let nOrder=orders.length;
+
+  // Fee minimum kalkulasi
+  // feeMin = biaya ops / total harga IDR * 100
+  let feeMinPct=totalHargaIdr>0?(totalOps/totalHargaIdr*100):0;
+  let feeSafePct=feeMinPct*1.2; // 20% buffer
+  let feeIdealPct=feeMinPct*1.5; // 50% buffer
+
+  // Verdict
+  let verdictHtml='';
+  if(totalOps===0){
+    verdictHtml=`<div class="alert al-info"><span class="ai">💡</span><span>Isi biaya operasional di <strong>Pengaturan</strong> terlebih dahulu untuk mendapatkan analisis lengkap.</span></div>`;
+  } else if(nOrder===0){
+    verdictHtml=`<div class="alert al-warn"><span class="ai">📦</span><span>Tambahkan order jastip terlebih dahulu untuk analisis.</span></div>`;
+  } else if(netProfit>0){
+    verdictHtml=`<div class="verdict-box verdict-cuan"><div class="verdict-icon">🎉</div><div><div class="verdict-title">CUAN! Kamu Untung!</div><div class="verdict-sub">Fee jastip kamu (${rp(totalFee)}) berhasil menutup biaya operasional (${rp(totalOps)}) dan menghasilkan profit bersih <strong>${rp(netProfit)}</strong>.</div></div></div>`;
+  } else if(netProfit>=-totalOps*0.2){
+    verdictHtml=`<div class="verdict-box verdict-tipis"><div class="verdict-icon">⚠️</div><div><div class="verdict-title">TIPIS! Hampir BEP</div><div class="verdict-sub">Fee kamu hampir cukup tapi masih kurang ${rp(Math.abs(netProfit))} untuk balik modal operasional. Naikkan fee atau tambah order!</div></div></div>`;
+  } else {
+    verdictHtml=`<div class="verdict-box verdict-boncos"><div class="verdict-icon">🔴</div><div><div class="verdict-title">BONCOS! Rugi Operasional</div><div class="verdict-sub">Fee jastip (${rp(totalFee)}) tidak cukup menutup biaya operasional (${rp(totalOps)}). Kamu rugi <strong>${rp(Math.abs(netProfit))}</strong>. Wajib naikkan fee!</div></div></div>`;
+  }
+
+  // Progress bar fee vs ops
+  let feeVsOps=totalOps>0?Math.min(totalFee/totalOps*100,100):100;
+  let feeBarClass=feeVsOps>=100?'pf-green':feeVsOps>=70?'pf-amber':'pf-red';
+
+  // Fee rekomendasi per negara
+  let feeRecRows=['thailand','china','jepang'].map(n=>{
+    let ordN=orders.filter(o=>o.negara===n);
+    let idrN=ordN.reduce((a,o)=>a+o.hargaIdr,0);
+    let shareOps=totalHargaIdr>0&&idrN>0?(idrN/totalHargaIdr):1/3;
+    let opsN=totalOps*shareOps;
+    let minPct=idrN>0?(opsN/idrN*100):0;
+    let safePct=minPct*1.2;
+    let idealPct=minPct*1.5;
+    return`<tr>
+      <td>${nbadge(n)}</td>
+      <td class="mono">${ordN.length} order</td>
+      <td class="mono">${rp(idrN)}</td>
+      <td class="mono red"><strong>${minPct.toFixed(1)}%</strong><br><span style="font-size:11px;color:var(--text3)">${rp(opsN)} ops share</span></td>
+      <td class="mono amber"><strong>${safePct.toFixed(1)}%</strong><br><span style="font-size:11px;color:var(--text3)">+20% buffer</span></td>
+      <td class="mono green"><strong>${idealPct.toFixed(1)}%</strong><br><span style="font-size:11px;color:var(--text3)">+50% buffer</span></td>
+      <td class="mono">${rp(idrN>0?(opsN/Math.max(ordN.length,1)):0)}/order</td>
+    </tr>`;
+  }).join('');
+
+  // Simulasi: berapa order minimal untuk BEP
+  let avgHargaIdr=nOrder>0?(totalHargaIdr/nOrder):0;
+  let avgFeeRate=nOrder>0?(orders.reduce((a,o)=>a+o.fee,0)/nOrder):10;
+  let avgFeePerOrder=avgHargaIdr*(avgFeeRate/100);
+  let bepOrder=avgFeePerOrder>0?Math.ceil(totalOps/avgFeePerOrder):0;
+
+  // Ops breakdown progress
+  let items=[
+    {label:'✈️ Tiket & Bandara',val:bd.tiket},
+    {label:'🏨 Hotel',val:bd.hotel},
+    {label:'🍜 Makan & Akomodasi',val:bd.makan},
+    {label:'🚗 Transport & Packing',val:bd.trans},
+    {label:'➕ Biaya Lainnya',val:bd.extra}
+  ].filter(x=>x.val>0);
+
+  let opsBreakHtml=items.length?items.map(x=>{
+    let p=totalOps>0?(x.val/totalOps*100):0;
+    return`<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${x.label}</span><span class="mono"><strong>${rp(x.val)}</strong> (${p.toFixed(1)}%)</span></div>
+      <div class="pb"><div class="pf pf-dark" style="width:${p}%"></div></div>
+    </div>`;
+  }).join(''):'<div style="color:var(--text3);font-size:13px">Belum ada biaya operasional yang diisi.</div>';
+
+  sh('analisis-content',`
+    ${verdictHtml}
+    <div class="mg">
+      <div class="m"><div class="m-label">Total Biaya Ops</div><div class="m-val red">${rp(totalOps)}</div><div class="m-sub">pengeluaran perjalanan</div></div>
+      <div class="m"><div class="m-label">Total Fee Jastip</div><div class="m-val green">${rp(totalFee)}</div><div class="m-sub">dari ${nOrder} order</div></div>
+      <div class="m"><div class="m-label">Profit Bersih</div><div class="m-val ${netProfit>=0?'green':'red'}">${rp(netProfit)}</div><div class="m-sub">fee minus ops</div></div>
+      <div class="m"><div class="m-label">BEP Order</div><div class="m-val amber">${bepOrder}</div><div class="m-sub">min. order untuk balik modal</div></div>
+      <div class="m"><div class="m-label">Ops per Order</div><div class="m-val">${rp(nOrder>0?totalOps/nOrder:0)}</div><div class="m-sub">biaya ops dibagi order</div></div>
+      <div class="m"><div class="m-label">Fee Cover Ops</div><div class="m-val ${feeVsOps>=100?'green':feeVsOps>=70?'amber':'red'}">${feeVsOps.toFixed(1)}%</div><div class="m-sub">dari total biaya ops</div></div>
+    </div>
+
+    <!-- PROGRESS FEE VS OPS -->
+    <div class="card">
+      <div class="card-title"><span>📊</span> Fee vs Biaya Operasional</div>
+      <div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px"><span>Total Fee Jastip vs Total Ops</span><span class="mono">${rp(totalFee)} / ${rp(totalOps)}</span></div>
+        <div class="pb" style="height:14px"><div class="pf ${feeBarClass}" style="width:${feeVsOps}%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>0%</span><span>Target 100% (BEP)</span></div>
+      </div>
+      ${totalOps>0?`
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px">
+        <div style="background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--rsm);padding:12px;text-align:center">
+          <div style="font-size:11px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Kurang / Lebih</div>
+          <div style="font-size:18px;font-weight:700;font-family:var(--mono);color:${netProfit>=0?'var(--green)':'var(--red)'}">${netProfit>=0?'+':'-'}${rp(Math.abs(netProfit))}</div>
+        </div>
+        <div style="background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--rsm);padding:12px;text-align:center">
+          <div style="font-size:11px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Min. Order BEP</div>
+          <div style="font-size:18px;font-weight:700;font-family:var(--mono);color:var(--amber)">${bepOrder} order</div>
+        </div>
+        <div style="background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--rsm);padding:12px;text-align:center">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Avg Fee/Order</div>
+          <div style="font-size:18px;font-weight:700;font-family:var(--mono);color:var(--green)">${rp(nOrder>0?totalFee/nOrder:0)}</div>
+        </div>
+      </div>`:''}
+    </div>
+
+    <!-- FEE REKOMENDASI -->
+    <div class="fee-rec-box">
+      <div class="fee-rec-title">🎯 Rekomendasi Fee Minimum Anti Boncos (berdasarkan biaya operasional kamu)</div>
+      <div class="fee-tiers">
+        <div class="fee-tier ft-min">
+          <div class="fee-tier-pct">${feeMinPct.toFixed(1)}%</div>
+          <div class="fee-tier-label">Minimum (BEP)</div>
+          <div class="fee-tier-sub">Hanya balik modal operasional — tidak ada untung. Hindari!</div>
+        </div>
+        <div class="fee-tier ft-safe">
+          <div class="fee-tier-pct">${feeSafePct.toFixed(1)}%</div>
+          <div class="fee-tier-label">Aman (Buffer 20%)</div>
+          <div class="fee-tier-sub">Cukup aman, ada sedikit buffer untuk risiko kurs & tak terduga.</div>
+        </div>
+        <div class="fee-tier ft-ideal">
+          <div class="fee-tier-pct">${feeIdealPct.toFixed(1)}%</div>
+          <div class="fee-tier-label">Ideal (Buffer 50%)</div>
+          <div class="fee-tier-sub">Paling disarankan — cuan layak dan harga masih kompetitif.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEE PER NEGARA -->
+    <div class="card">
+      <div class="card-title"><span>🌏</span> Rekomendasi Fee per Negara</div>
+      <div class="tw" style="border:none;box-shadow:none">
+        <table>
+          <thead><tr><th>Negara</th><th>Order</th><th>Total Harga IDR</th><th style="color:var(--red)">Min BEP</th><th style="color:var(--amber)">Aman +20%</th><th style="color:var(--green)">Ideal +50%</th><th>Ops/Order</th></tr></thead>
+          <tbody>${feeRecRows}</tbody>
+        </table>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-top:10px;line-height:1.7">
+        * Biaya operasional dialokasikan proporsional berdasarkan total harga IDR per negara.<br>
+        * Semakin banyak order dan semakin tinggi nilai barang, fee minimum per order semakin rendah (economies of scale).
+      </div>
+    </div>
+
+    <!-- BREAKDOWN OPS -->
+    <div class="tc">
+      <div class="card">
+        <div class="card-title"><span>🧾</span> Breakdown Biaya Operasional</div>
+        ${opsBreakHtml}
+        ${totalOps>0?`<div class="div"></div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px"><span>TOTAL</span><span class="mono red">${rp(totalOps)}</span></div>`:''}
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📐</span> Simulasi Skenario</div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Jika fee dinaikkan, berapa profit bersih yang bisa kamu dapatkan?</div>
+        ${[5,8,10,12,15,20].map(f=>{
+          let simFee=totalHargaIdr*(f/100);
+          let simNet=simFee-totalOps;
+          return`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="font-family:var(--mono);font-weight:700">${f}% fee</span>
+            <span style="font-size:12px;color:var(--text3)">Fee: ${rp(simFee)}</span>
+            <span class="mono ${simNet>=0?'green':'red'}" style="font-weight:700">${simNet>=0?'+':'-'}${rp(Math.abs(simNet))}</span>
+            <span class="badge ${simNet>0?'b-lunas':simNet>=-totalOps*0.1?'b-dp':'b-hutang'}">${simNet>0?'Cuan':simNet>=-totalOps*0.1?'BEP':'Boncos'}</span>
+          </div>`;
+        }).join('')}
+        <div style="font-size:11px;color:var(--text3);margin-top:10px">* Simulasi berdasarkan total harga IDR: ${rp(totalHargaIdr)}</div>
+      </div>
+    </div>
+
+    <div class="alert al-purple">
+      <span class="ai">🧠</span>
+      <div>
+        <strong>Tips Anti Boncos:</strong><br>
+        1. Fee minimum kamu adalah <strong>${feeMinPct.toFixed(1)}%</strong> — di bawah ini pasti boncos.<br>
+        2. Gunakan fee <strong>${feeIdealPct.toFixed(1)}%</strong> sebagai default untuk jastip batch ini.<br>
+        3. Semakin banyak order dalam 1 batch, biaya ops per order turun → fee bisa lebih kompetitif.<br>
+        4. Pantau terus halaman ini setiap kali kamu tambah order atau ubah biaya operasional.
+      </div>
+    </div>
+  `);
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function loadSettings(){
+  sv('s-thb',cfg.kurs.thailand);sv('s-cny',cfg.kurs.china);sv('s-jpy',cfg.kurs.jepang);
+  sv('s-hc-th',cfg.handcarry.thailand);sv('s-hc-cn',cfg.handcarry.china);sv('s-hc-jp',cfg.handcarry.jepang);
+  sv('s-ck-th',cfg.kirim.thailand);sv('s-ck-cn',cfg.kirim.china);sv('s-ck-jp',cfg.kirim.jepang);
+  sv('s-fee-th',cfg.fee.thailand);sv('s-fee-cn',cfg.fee.china);sv('s-fee-jp',cfg.fee.jepang);
+  let o=cfg.ops;
+  sv('op-tiket-pp',o.tiketPP||0);sv('op-tiket-bagasi',o.tiketBagasi||0);sv('op-tiket-transport',o.tiketTransport||0);
+  sv('op-hotel-malam',o.hotelMalam||0);sv('op-hotel-n',o.hotelN||3);
+  sv('op-makan-hari',o.makanHari||0);sv('op-makan-n',o.makanN||3);
+  sv('op-trans',o.trans||0);sv('op-packing',o.packing||0);sv('op-wisata',o.wisata||0);
+}
+
+function simpanSetting(){
+  cfg.kurs={thailand:gn('s-thb'),china:gn('s-cny'),jepang:gn('s-jpy')};
+  cfg.handcarry={thailand:gn('s-hc-th'),china:gn('s-hc-cn'),jepang:gn('s-hc-jp')};
+  cfg.kirim={thailand:gn('s-ck-th'),china:gn('s-ck-cn'),jepang:gn('s-ck-jp')};
+  cfg.fee={thailand:gn('s-fee-th'),china:gn('s-fee-cn'),jepang:gn('s-fee-jp')};
+  cfg.ops={
+    tiketPP:gn('op-tiket-pp'),tiketBagasi:gn('op-tiket-bagasi'),tiketTransport:gn('op-tiket-transport'),
+    hotelMalam:gn('op-hotel-malam'),hotelN:gn('op-hotel-n'),
+    makanHari:gn('op-makan-hari'),makanN:gn('op-makan-n'),
+    trans:gn('op-trans'),packing:gn('op-packing'),wisata:gn('op-wisata')
+  };
+  try{localStorage.setItem('jpCfg',JSON.stringify(cfg));}catch(e){}
+  updSbKurs();updN();updOps();updBadges();
+  sh('s-toast','<div class="alert al-ok"><span class="ai">✅</span><span>Semua pengaturan & biaya operasional berhasil disimpan!</span></div>');
+  setTimeout(()=>sh('s-toast',''),3000);
+}
+
+function exportJSON(){
+  let blob=new Blob([JSON.stringify({orders,cfg,opsExtra,exported:new Date().toISOString()},null,2)],{type:'application/json'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jastip-'+new Date().toISOString().split('T')[0]+'.json';a.click();
+}
+
+function exportCSV(){
+  let hdr=['ID','Tgl','Nama','Barang','Negara','HargaLokal','Kurs','HargaIDR','Cargo','Berat','BiayaCargo','Fee%','FeeIDR','HPP','TotalJual','DP','Sisa','Status'];
+  let rows=orders.map(o=>[o.id,o.tanggal,o.nama,o.barang,o.negara,o.hargaBeli,o.kurs,Math.round(o.hargaIdr),o.cargo,o.berat,Math.round(o.biayaCargo),o.fee,Math.round(o.biayaFee),Math.round(o.hpp),Math.round(o.totalJual),Math.round(o.dp||0),Math.round(o.totalJual-(o.dp||0)),o.status].join(','));
+  let blob=new Blob([[hdr.join(','),...rows].join('\n')],{type:'text/csv'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jastip-'+new Date().toISOString().split('T')[0]+'.csv';a.click();
+}
+
+function clearAll(){orders=[];saveData();sh('s-toast','<div class="alert al-warn"><span class="ai">⚠️</span><span>Semua data order dihapus.</span></div>');setTimeout(()=>sh('s-toast',''),3000);}
+
+// ============================================================
+// START
+// ============================================================
+init();
+</script>
+</body>
+</html>
